@@ -27,13 +27,14 @@
       --manual-border: #C4B5FD;
       --auto: #0284C7;
       --auto-soft: #F0F9FF;
-      /* Proximity tiers */
-      --tier-very-near: #059669;
-      --tier-very-near-bg: #D1FAE5;
-      --tier-near: #2563EB;
-      --tier-near-bg: #DBEAFE;
-      --tier-mid: #D97706;
-      --tier-mid-bg: #FEF3C7;
+      /* Proximity tiers (Heatmap: Red -> Orange -> Yellow -> Gray) */
+      --tier-very-near: #DC2626;
+      --tier-very-near-bg: #FEE2E2;
+      --tier-near: #EA580C;
+      --tier-near-bg: #FFEDD5;
+      --tier-mid: #A16207;
+      --tier-mid-dot: #EAB308;
+      --tier-mid-bg: #FEF9C3;
       --tier-far: #64748B;
       --tier-far-bg: #E2E8F0;
       /* Status */
@@ -245,7 +246,7 @@
     .dot-manual { background: var(--manual); }
     .dot-vnear { background: var(--tier-very-near); }
     .dot-near { background: var(--tier-near); }
-    .dot-mid { background: var(--tier-mid); }
+    .dot-mid { background: var(--tier-mid-dot); }
     .dot-far { background: var(--tier-far); }
 
     .cal-grid {
@@ -759,9 +760,9 @@
       </div>
       <div class="chip-row" id="geoFilterRow">
         <button class="chip active" data-prox="ALL" onclick="setProxFilter('ALL')">全距離</button>
-        <button class="chip" data-prox="超近所" onclick="setProxFilter('超近所')">超近所 (~2km)</button>
-        <button class="chip" data-prox="近場まで" onclick="setProxFilter('近場まで')">近場まで (~15km)</button>
-        <button class="chip" data-prox="やや遠めまで" onclick="setProxFilter('やや遠めまで')">やや遠めまで (~30km)</button>
+        <button class="chip" data-prox="すぐそこ" onclick="setProxFilter('すぐそこ')">すぐそこ (3駅・車10分)</button>
+        <button class="chip" data-prox="近場まで" onclick="setProxFilter('近場まで')">近場まで (車25分)</button>
+        <button class="chip" data-prox="やや遠めまで" onclick="setProxFilter('やや遠めまで')">やや遠めまで (車45分)</button>
         <span class="chip-divider"></span>
         <button class="chip active" data-pref="ALL" onclick="setPrefFilter('ALL')">神奈川＋東京</button>
         <button class="chip" data-pref="神奈川県" onclick="setPrefFilter('神奈川県')">神奈川県</button>
@@ -782,7 +783,7 @@
         </div>
         <div class="cal-legend">
           <span class="legend-item"><span class="cal-star">★</span>家族登録</span>
-          <span class="legend-item"><span class="dot dot-vnear"></span>超近所</span>
+          <span class="legend-item"><span class="dot dot-vnear"></span>すぐそこ</span>
           <span class="legend-item"><span class="dot dot-near"></span>近場</span>
           <span class="legend-item"><span class="dot dot-mid"></span>やや遠め</span>
           <span class="legend-item"><span class="dot dot-far"></span>遠出</span>
@@ -1027,7 +1028,40 @@
       currentDetailEventId: null,
     };
 
-    const TIER_RANK = { '超近所': 1, '近場': 2, 'やや遠め': 3, '遠出': 4, '距離不明': 5 };
+    const TIER_RANK = { 'すぐそこ': 1, '超近所': 1, '近場': 2, 'やや遠め': 3, '遠出': 4, '距離不明': 5 };
+
+    function normalizeTierName(tier) {
+      return tier === '超近所' ? 'すぐそこ' : (tier || '距離不明');
+    }
+
+    function formatProximityBadge(ev) {
+      const tier = normalizeTierName(ev.proximityTier);
+      const parts = [];
+      if (ev.directStops !== null && ev.directStops !== undefined) {
+        parts.push(ev.directStops === 0 ? 'あざみ野' : ev.directStops + '駅');
+      }
+      if (ev.driveMinutes !== null && ev.driveMinutes !== undefined) {
+        parts.push('車' + ev.driveMinutes + '分');
+      } else if (ev.distanceKm !== null && ev.distanceKm !== undefined) {
+        parts.push(ev.distanceKm.toFixed(1) + 'km');
+      }
+      return parts.length ? (tier + '・' + parts.join(' / ')) : tier;
+    }
+
+    function formatProximityDetail(ev) {
+      const tier = normalizeTierName(ev.proximityTier);
+      const parts = [];
+      if (ev.directStops !== null && ev.directStops !== undefined) {
+        parts.push(ev.directStops === 0 ? 'あざみ野駅周辺' : '直通' + ev.directStops + '駅');
+      }
+      if (ev.driveMinutes !== null && ev.driveMinutes !== undefined) {
+        parts.push('車約' + ev.driveMinutes + '分');
+      }
+      if (ev.distanceKm !== null && ev.distanceKm !== undefined) {
+        parts.push('直線' + ev.distanceKm.toFixed(1) + 'km');
+      }
+      return parts.length ? (tier + '（あざみ野から ' + parts.join(' / ') + '）') : tier;
+    }
 
     function showToast(msg) {
       const el = document.getElementById('toast');
@@ -1111,7 +1145,7 @@
       document.querySelectorAll('#geoFilterRow [data-prox]').forEach(btn => {
         btn.classList.remove('active', 'active-near');
         if (btn.getAttribute('data-prox') === val) {
-          btn.classList.add(val === '超近所' ? 'active-near' : 'active');
+          btn.classList.add(val === 'すぐそこ' ? 'active-near' : 'active');
         }
       });
       renderAll();
@@ -1154,7 +1188,7 @@
       return STATE.events.filter(ev => {
         if (STATE.regFilter !== 'ALL' && ev.registrationType !== STATE.regFilter) return false;
         if (STATE.prefFilter !== 'ALL' && ev.prefecture !== STATE.prefFilter) return false;
-        if (STATE.proxFilter === '超近所' && ev.proximityTier !== '超近所') return false;
+        if (STATE.proxFilter === 'すぐそこ' && (TIER_RANK[ev.proximityTier] || 9) > 1) return false;
         if (STATE.proxFilter === '近場まで' && (TIER_RANK[ev.proximityTier] || 9) > 2) return false;
         if (STATE.proxFilter === 'やや遠めまで' && (TIER_RANK[ev.proximityTier] || 9) > 3) return false;
         if (STATE.freeOnly && !/無料|0円/.test(ev.feeText || '')) return false;
@@ -1177,16 +1211,18 @@
     }
 
     function tierBadgeClass(tier) {
-      if (tier === '超近所') return 'b-vnear';
-      if (tier === '近場') return 'b-near';
-      if (tier === 'やや遠め') return 'b-mid';
+      const t = normalizeTierName(tier);
+      if (t === 'すぐそこ') return 'b-vnear';
+      if (t === '近場') return 'b-near';
+      if (t === 'やや遠め') return 'b-mid';
       return 'b-far';
     }
 
     function tierDotClass(tier) {
-      if (tier === '超近所') return 'dot-vnear';
-      if (tier === '近場') return 'dot-near';
-      if (tier === 'やや遠め') return 'dot-mid';
+      const t = normalizeTierName(tier);
+      if (t === 'すぐそこ') return 'dot-vnear';
+      if (t === '近場') return 'dot-near';
+      if (t === 'やや遠め') return 'dot-mid';
       return 'dot-far';
     }
 
@@ -1293,10 +1329,16 @@
 
     function sortEventsForDisplay(list) {
       return list.slice().sort((a, b) => {
-        // Manual first, then closer distance, then start date
+        // Manual first, then closer tier, then faster drive time, then start date
         if (a.registrationType !== b.registrationType) {
           return a.registrationType === '人力' ? -1 : 1;
         }
+        const ra = TIER_RANK[a.proximityTier] || 9;
+        const rb = TIER_RANK[b.proximityTier] || 9;
+        if (ra !== rb) return ra - rb;
+        const ma = a.driveMinutes !== null && a.driveMinutes !== undefined ? a.driveMinutes : 9999;
+        const mb = b.driveMinutes !== null && b.driveMinutes !== undefined ? b.driveMinutes : 9999;
+        if (ma !== mb) return ma - mb;
         const da = a.distanceKm !== null ? a.distanceKm : 9999;
         const db = b.distanceKm !== null ? b.distanceKm : 9999;
         if (da !== db) return da - db;
@@ -1324,9 +1366,7 @@
     function renderEventCardHtml(ev) {
       const isManual = ev.registrationType === '人力';
       const isSkipped = ev.familyStatus === '見送り';
-      const distLabel = ev.distanceKm !== null
-        ? ev.proximityTier + '・' + ev.distanceKm.toFixed(1) + 'km'
-        : ev.proximityTier;
+      const distLabel = formatProximityBadge(ev);
       const dateStr = formatDateRange(ev.startDate, ev.endDate);
       const photoCount = (ev.originalFiles || []).length;
 
@@ -1434,9 +1474,7 @@
       STATE.currentDetailEventId = eventId;
 
       const isManual = ev.registrationType === '人力';
-      const distLabel = ev.distanceKm !== null
-        ? ev.proximityTier + '（あざみ野駅から約' + ev.distanceKm.toFixed(1) + 'km）'
-        : ev.proximityTier;
+      const distLabel = formatProximityDetail(ev);
 
       document.getElementById('detailBadges').innerHTML =
         (isManual
