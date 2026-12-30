@@ -1,14 +1,24 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192">
   <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#10B981"/>
-      <stop offset="100%" stop-color="#2563EB"/>
+    <linearGradient id="calTopGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#EF4444"/>
+      <stop offset="100%" stop-color="#DC2626"/>
     </linearGradient>
+    <linearGradient id="calStarGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FDE047"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+    <clipPath id="cardClip">
+      <rect width="192" height="192" rx="38"/>
+    </clipPath>
   </defs>
-  <rect width="192" height="192" rx="44" fill="url(#g)"/>
-  <rect x="34" y="46" width="124" height="114" rx="18" fill="none" stroke="#FFFFFF" stroke-width="11"/>
-  <line x1="68" y1="30" x2="68" y2="58" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round"/>
-  <line x1="124" y1="30" x2="124" y2="58" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round"/>
-  <line x1="34" y1="84" x2="158" y2="84" stroke="#FFFFFF" stroke-width="10"/>
-  <polygon points="96,98 103,113 120,115 107,126 111,142 96,134 81,142 85,126 72,115 89,113" fill="#FDE047"/>
+  <g clip-path="url(#cardClip)">
+    <rect width="192" height="192" fill="#FFFFFF"/>
+    <rect width="192" height="58" fill="url(#calTopGrad)"/>
+    <rect y="56" width="192" height="4" fill="#B91C1C" opacity="0.25"/>
+    <circle cx="56" cy="29" r="9" fill="#FFFFFF" opacity="0.95"/>
+    <circle cx="136" cy="29" r="9" fill="#FFFFFF" opacity="0.95"/>
+    <polygon points="96,76 110.5,105.5 143,110.2 119.5,133.1 125,165.4 96,150.1 67,165.4 72.5,133.1 49,110.2 81.5,105.5" fill="url(#calStarGrad)" stroke="#D97706" stroke-width="5" stroke-linejoin="round"/>
+  </g>
+  <rect x="2" y="2" width="188" height="188" rx="36" fill="none" stroke="#E2E8F0" stroke-width="4"/>
 </svg>
