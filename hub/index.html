@@ -1693,6 +1693,11 @@
       document.getElementById('todoList').innerHTML = html;
     }
 
+    function formatSourceMeta(item) {
+      const pub = item.sourcePublishedDate ? formatShortDate(item.sourcePublishedDate) + ' ' : '';
+      return '元：' + pub + (item.sourceTitle || '-');
+    }
+
     function renderPdfChips(pdfLinks) {
       if (!pdfLinks || !pdfLinks.length) return '';
       const list = pdfLinks.slice(0, 6);
@@ -1756,7 +1761,7 @@
             <div class="todo-title">${esc(a.content)}</div>
             ${a.details ? `<div class="todo-detail">${esc(a.details)}</div>` : ''}
             <div class="todo-meta">
-              <span>元：${esc(a.sourceTitle || '-')}</span>
+              <span>${esc(formatSourceMeta(a))}</span>
               ${pdfHtml}
             </div>
           </div>
@@ -1893,8 +1898,8 @@
             <div class="todo-title">${esc(ev.content)}</div>
             ${ev.details ? `<div class="todo-detail">${esc(ev.details)}</div>` : ''}
             <div class="todo-meta">
-              <span>元：${esc(ev.sourceTitle || '-')}</span>
-              ${(ev.pdfLinks || []).slice(0, 1).map(l => `<a class="inline-link" href="${esc(l.url)}" target="_blank" rel="noopener">[PDF] 原本を見る</a>`).join('')}
+              <span>${esc(formatSourceMeta(ev))}</span>
+              ${renderPdfChips(ev.pdfLinks)}
             </div>
           </div>
         `;
