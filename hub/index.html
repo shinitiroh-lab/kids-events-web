@@ -1,0 +1,1903 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#2563EB" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="こどもハブ" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./hub-icon-180.png" />
+  <title>わが家のこども情報ハブ</title>
+  <style>
+    :root {
+      --bg: #F7F8FA;
+      --surface: #FFFFFF;
+      --surface-done: #F1F3F5;
+      --text: #1F2937;
+      --text-sub: #6B7280;
+      --text-done: #9CA3AF;
+      --border: #E5E7EB;
+      --primary: #2563EB;
+      --primary-soft: #EFF6FF;
+      --codmon: #EA580C;
+      --codmon-soft: #FFF7ED;
+      --sughool: #2563EB;
+      --sughool-soft: #EFF6FF;
+      --manual: #7C3AED;
+      --manual-soft: #F5F3FF;
+      --ok: #16A34A;
+      --ok-soft: #DCFCE7;
+      --warn: #D97706;
+      --warn-soft: #FEF3C7;
+      --danger: #DC2626;
+      --danger-soft: #FEE2E2;
+      --radius: 16px;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      padding: 0 0 86px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", "Segoe UI", sans-serif;
+      line-height: 1.5;
+    }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: calc(10px + env(safe-area-inset-top, 0px)) 16px 10px;
+    }
+    .topbar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #2563EB, #0D9488);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+    .brand-title {
+      font-size: 16.5px;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .brand-sub {
+      font-size: 11px;
+      color: var(--text-sub);
+    }
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .icon-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 7px 11px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .icon-btn:active { transform: scale(0.96); }
+
+    /* Container */
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 12px 14px;
+    }
+
+    /* Setup Lock Screen */
+    .setup-card {
+      max-width: 460px;
+      margin: 36px auto;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+      padding: 24px 20px;
+      box-shadow: var(--shadow);
+    }
+    .setup-title {
+      font-size: 18px;
+      font-weight: 800;
+      margin: 0 0 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .setup-desc {
+      font-size: 13px;
+      color: var(--text-sub);
+      margin: 0 0 18px;
+    }
+
+    /* Quick Links Bar */
+    .quick-bar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 12px;
+      scrollbar-width: none;
+    }
+    .quick-bar::-webkit-scrollbar { display: none; }
+    .quick-link {
+      flex-shrink: 0;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+    }
+
+    /* Summary Strip */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 10px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+    .stat-val {
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+    .stat-lbl {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-sub);
+      margin-top: 2px;
+    }
+
+    /* Filter chips */
+    .filter-row {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 8px;
+      scrollbar-width: none;
+    }
+    .filter-row::-webkit-scrollbar { display: none; }
+    .chip {
+      flex-shrink: 0;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text-sub);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .chip.active {
+      background: var(--text);
+      border-color: var(--text);
+      color: #FFFFFF;
+    }
+
+    .controls-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+      font-size: 12.5px;
+      color: var(--text-sub);
+    }
+    .toggle-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
+    }
+    .toggle-label input {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--primary);
+    }
+
+    /* Section Header */
+    .sec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 14px 2px 8px;
+    }
+    .sec-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text-sub);
+      letter-spacing: 0.03em;
+    }
+
+    /* Todo Card */
+    .todo-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 13px 14px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      box-shadow: var(--shadow);
+      transition: background 0.18s ease, border-color 0.18s ease, opacity 0.18s ease;
+    }
+    .todo-card.urgent {
+      border-color: #FCA5A5;
+      background: #FFFDFD;
+    }
+    .todo-card.soon {
+      border-color: #FCD34D;
+    }
+    .todo-card.is-done {
+      background: var(--surface-done);
+      border-color: #E2E8F0;
+      box-shadow: none;
+      opacity: 0.76;
+    }
+    .todo-card.is-done .todo-title {
+      text-decoration: line-through;
+      color: var(--text-done);
+    }
+    .todo-card.is-done .todo-detail,
+    .todo-card.is-done .todo-meta {
+      color: var(--text-done);
+    }
+
+    .check-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      border: 2px solid #CBD5E1;
+      background: #FFFFFF;
+      flex-shrink: 0;
+      margin-top: 1px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 800;
+      color: #FFFFFF;
+      transition: all 0.15s ease;
+    }
+    .todo-card.is-done .check-btn {
+      background: #9CA3AF;
+      border-color: #9CA3AF;
+      color: #FFFFFF;
+    }
+
+    .todo-body {
+      flex: 1;
+      min-width: 0;
+    }
+    .todo-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 5px;
+      align-items: center;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .pill-sughool { background: var(--sughool-soft); color: var(--sughool); }
+    .pill-codmon { background: var(--codmon-soft); color: var(--codmon); }
+    .pill-paper { background: #CCFBF1; color: #0F766E; }
+    .pill-manual { background: var(--manual-soft); color: var(--manual); }
+    .pill-date { background: #F3F4F6; color: #374151; }
+    .pill-danger { background: var(--danger-soft); color: var(--danger); }
+    .pill-warn { background: var(--warn-soft); color: var(--warn); }
+    .pill-done { background: #E5E7EB; color: #4B5563; }
+    .pill-alert { background: #FEF2F2; color: #B91C1C; border: 1px solid #FECACA; }
+    .pill-target { background: #F8FAFC; color: #475569; border: 1px solid #E2E8F0; }
+
+    .todo-title {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 3px;
+      word-break: break-word;
+    }
+    .todo-detail {
+      font-size: 13px;
+      color: var(--text-sub);
+      margin-bottom: 5px;
+      word-break: break-word;
+    }
+    .todo-meta {
+      font-size: 11.5px;
+      color: var(--text-sub);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .inline-link {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    /* Calendar */
+    .cal-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+    .cal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .cal-month { font-size: 16px; font-weight: 800; }
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+      text-align: center;
+    }
+    .cal-dow {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-sub);
+      padding: 4px 0;
+    }
+    .cal-dow:first-child { color: #DC2626; }
+    .cal-dow:last-child { color: #2563EB; }
+    .cal-cell {
+      min-height: 44px;
+      border-radius: 10px;
+      padding: 4px 2px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      border: 1.5px solid transparent;
+    }
+    .cal-cell.other { opacity: 0.35; }
+    .cal-cell.today { background: #EFF6FF; border-color: #93C5FD; }
+    .cal-cell.selected { background: #1F2937; color: #FFFFFF; }
+    .cal-day { font-size: 13px; font-weight: 700; }
+    .cal-dots { display: flex; gap: 3px; margin-top: 3px; flex-wrap: wrap; justify-content: center; }
+    .cal-dot { width: 6px; height: 6px; border-radius: 50%; }
+    .dot-sughool { background: #2563EB; }
+    .dot-codmon { background: #EA580C; }
+    .dot-todo { background: #16A34A; }
+
+    /* Event Card */
+    .event-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--primary);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      box-shadow: var(--shadow);
+    }
+    .event-card.codmon { border-left-color: var(--codmon); }
+    .event-card.paper { border-left-color: #0D9488; }
+    .event-card.manual { border-left-color: var(--manual); }
+    .event-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .event-date {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .event-card.codmon .event-date { color: var(--codmon); }
+    .event-card.paper .event-date { color: #0F766E; }
+    .gcal-btn {
+      font-size: 11px;
+      font-weight: 700;
+      text-decoration: none;
+      padding: 4px 9px;
+      border-radius: 8px;
+      background: #F3F4F6;
+      color: #374151;
+      white-space: nowrap;
+    }
+
+    /* News / Log Feed */
+    .search-box {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      font-size: 15px;
+      margin-bottom: 12px;
+      outline: none;
+    }
+    .search-box:focus { border-color: var(--primary); }
+    .log-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 10px;
+      box-shadow: var(--shadow);
+    }
+    .log-title { font-size: 15px; font-weight: 800; margin: 4px 0 6px; }
+    .log-summary { font-size: 13.5px; color: #374151; margin-bottom: 8px; }
+    .log-excerpt {
+      display: none;
+      margin-top: 8px;
+      padding: 10px;
+      border-radius: 10px;
+      background: #F9FAFB;
+      font-size: 12.5px;
+      color: #4B5563;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .log-card.open .log-excerpt { display: block; }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      padding: 6px 8px calc(8px + env(safe-area-inset-bottom, 0px));
+    }
+    .nav-btn {
+      flex: 1;
+      max-width: 160px;
+      border: none;
+      background: transparent;
+      color: var(--text-sub);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 6px 4px;
+      border-radius: 12px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+    .nav-btn.active {
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .nav-ico { font-size: 18px; line-height: 1; }
+
+    /* Floating Add Button */
+    .fab {
+      position: fixed;
+      right: 18px;
+      bottom: 78px;
+      z-index: 35;
+      border: none;
+      border-radius: 999px;
+      padding: 12px 18px;
+      background: var(--primary);
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 800;
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.35);
+      cursor: pointer;
+    }
+
+    /* Modal */
+    .modal-bg {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(15, 23, 42, 0.48);
+      align-items: flex-end;
+      justify-content: center;
+      padding: 12px;
+    }
+    .modal-bg.open { display: flex; }
+    .modal-sheet {
+      width: 100%;
+      max-width: 520px;
+      background: #FFFFFF;
+      border-radius: 20px;
+      padding: 18px 18px 20px;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.22);
+    }
+    .modal-sheet h3 { margin: 0 0 12px; font-size: 17px; }
+    .field { margin-bottom: 10px; }
+    .field label { display: block; font-size: 12px; font-weight: 700; color: var(--text-sub); margin-bottom: 4px; }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      font-size: 14px;
+      font-family: inherit;
+    }
+    .modal-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 12px; }
+    .btn-primary {
+      border: none; background: var(--primary); color: #fff;
+      padding: 10px 18px; border-radius: 10px; font-weight: 800; font-size: 14px; cursor: pointer;
+    }
+    .btn-cancel {
+      border: 1px solid var(--border); background: #fff; color: var(--text);
+      padding: 10px 14px; border-radius: 10px; font-weight: 700; font-size: 14px; cursor: pointer;
+    }
+    .btn-danger {
+      border: 1px solid #FECACA; background: #FEF2F2; color: #DC2626;
+      padding: 10px 14px; border-radius: 10px; font-weight: 700; font-size: 13px; cursor: pointer;
+    }
+
+    .empty {
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--text-sub);
+      font-size: 14px;
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1px dashed var(--border);
+    }
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 132px;
+      transform: translateX(-50%);
+      background: rgba(31, 41, 55, 0.94);
+      color: #fff;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      z-index: 80;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    .toast.show { opacity: 1; }
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+
+    /* Paper Print Upload Tab */
+    .paper-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+    .paper-hero {
+      font-size: 16px;
+      font-weight: 800;
+      margin: 0 0 4px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      color: #0F766E;
+    }
+    .paper-sub {
+      font-size: 12.5px;
+      color: var(--text-sub);
+      margin: 0 0 14px;
+    }
+    .capture-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .capture-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 16px 10px;
+      border-radius: 14px;
+      border: 2px dashed #5EEAD4;
+      background: #F0FDFA;
+      color: #0F766E;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+    }
+    .capture-btn.secondary {
+      border-color: #BFDBFE;
+      background: #EFF6FF;
+      color: #1D4ED8;
+    }
+    .capture-btn:active { transform: scale(0.98); }
+    .capture-btn span.hint {
+      font-size: 10.5px;
+      font-weight: 600;
+      opacity: 0.85;
+    }
+    .thumb-strip {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding: 4px 2px 10px;
+      margin-bottom: 10px;
+    }
+    .thumb-item {
+      position: relative;
+      width: 92px;
+      flex-shrink: 0;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1.5px solid #CBD5E1;
+      background: #F8FAFC;
+    }
+    .thumb-item img {
+      width: 92px;
+      height: 112px;
+      object-fit: cover;
+      display: block;
+    }
+    .thumb-pdf {
+      width: 92px;
+      height: 112px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      color: #DC2626;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 6px;
+      text-align: center;
+      word-break: break-all;
+    }
+    .thumb-page {
+      position: absolute;
+      left: 5px;
+      bottom: 5px;
+      background: rgba(15, 23, 42, 0.78);
+      color: #FFFFFF;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 6px;
+    }
+    .thumb-del {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(15, 23, 42, 0.75);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .pill-select {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .ps-btn {
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text-sub);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .ps-btn.active {
+      background: #0F766E;
+      border-color: #0F766E;
+      color: #FFFFFF;
+    }
+    .upload-submit {
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      padding: 13px 16px;
+      background: linear-gradient(135deg, #0D9488, #2563EB);
+      color: #FFFFFF;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(13, 148, 136, 0.28);
+      margin-top: 4px;
+    }
+    .upload-submit:disabled {
+      opacity: 0.5;
+      box-shadow: none;
+      cursor: not-allowed;
+    }
+    .paper-hist-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid #0D9488;
+      border-radius: 14px;
+      padding: 11px 13px;
+      margin-bottom: 9px;
+      box-shadow: var(--shadow);
+    }
+    .paper-hist-card.pending {
+      border-left-color: #D97706;
+      background: #FFFDF7;
+    }
+    .pill-ok-sync { background: var(--ok-soft); color: #166534; }
+    .pill-wait-sync { background: var(--warn-soft); color: #92400E; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-row">
+      <div class="brand">
+        <div class="brand-icon">子</div>
+        <div>
+          <div class="brand-title">わが家のこども情報ハブ</div>
+          <div class="brand-sub" id="syncMeta">準備中...</div>
+        </div>
+      </div>
+      <div class="topbar-actions" id="topbarActions" style="display:none;">
+        <button class="icon-btn" onclick="loadData()" title="最新データに更新">更新</button>
+        <button class="icon-btn" onclick="openConfigModal()" title="接続設定" aria-label="接続設定">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- First-time Connection Lock Screen (Zero PII) -->
+  <section id="setupView" style="display:none; padding: 0 14px;">
+    <div class="setup-card">
+      <h2 class="setup-title">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        家族専用ダッシュボードの接続設定
+      </h2>
+      <p class="setup-desc">
+        初回のみ家族専用リンクから開くか、API URL とアクセスキーを入力して接続してください。設定はこのスマホ内だけに保存されます。
+      </p>
+      <div class="field">
+        <label>バックエンド API URL</label>
+        <input type="url" id="setupApiUrl" placeholder="https://script.google.com/macros/s/.../exec" />
+      </div>
+      <div class="field">
+        <label>家族アクセスキー</label>
+        <input type="password" id="setupApiKey" placeholder="秘密キーを入力" />
+      </div>
+      <button type="button" class="upload-submit" onclick="saveSetupFromForm()">接続して開く</button>
+    </div>
+  </section>
+
+  <!-- Main Dashboard -->
+  <main class="container" id="appMain" style="display:none;">
+    <div class="quick-bar" id="quickBar"></div>
+
+    <div class="summary-grid">
+      <div class="stat-card">
+        <div class="stat-val" id="statPending" style="color: var(--danger);">-</div>
+        <div class="stat-lbl">未対応の持ち物</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val" id="statDone" style="color: var(--ok);">-</div>
+        <div class="stat-lbl">対応済（確認OK）</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val" id="statEvents" style="color: var(--primary);">-</div>
+        <div class="stat-lbl">直近2週間の予定</div>
+      </div>
+    </div>
+
+    <div class="filter-row" id="filterRow"></div>
+
+    <!-- TAB 1: 持ち物・締切 -->
+    <section class="tab-pane active" id="pane-todos">
+      <div class="controls-row">
+        <label class="toggle-label">
+          <input type="checkbox" id="chkShowPastTodos" onchange="renderTodos()" />
+          過去の項目もすべて表示
+        </label>
+        <span id="todoCountHint"></span>
+      </div>
+      <div id="todoList"><div class="empty">データを読み込んでいます...</div></div>
+    </section>
+
+    <!-- TAB 2: イベント予定 -->
+    <section class="tab-pane" id="pane-events">
+      <div class="cal-card">
+        <div class="cal-head">
+          <button class="icon-btn" onclick="shiftMonth(-1)">◀ 前月</button>
+          <div class="cal-month" id="calMonthLabel">----年--月</div>
+          <button class="icon-btn" onclick="shiftMonth(1)">次月 ▶</button>
+        </div>
+        <div class="cal-grid" id="calGrid"></div>
+        <div id="calSelectedBar" style="margin-top:10px; display:none; justify-content:space-between; align-items:center;">
+          <span id="calSelectedText" style="font-size:13px; font-weight:800;"></span>
+          <button class="icon-btn" onclick="clearSelectedDate()">選択解除</button>
+        </div>
+      </div>
+      <div id="eventList"><div class="empty">読み込み中...</div></div>
+    </section>
+
+    <!-- TAB 3: 紙プリント登録 -->
+    <section class="tab-pane" id="pane-paper">
+      <div class="paper-card">
+        <div class="paper-hero">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+          紙プリントを撮影して登録
+        </div>
+        <p class="paper-sub">撮影・登録すると5分以内に AI 文字起こしし、スプレッドシート・NotebookLM・Googleフォト「こども連絡資料」へ自動反映します。</p>
+
+        <input type="file" id="paperCameraInput" accept="image/*" capture="environment" style="display:none" onchange="handlePaperFiles(this.files)" />
+        <input type="file" id="paperFileInput" accept="image/*,application/pdf" multiple style="display:none" onchange="handlePaperFiles(this.files)" />
+
+        <div class="capture-grid">
+          <button type="button" class="capture-btn" onclick="document.getElementById('paperCameraInput').click()">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+            <span>カメラで撮る</span>
+            <span class="hint">表裏など続けて追加OK</span>
+          </button>
+          <button type="button" class="capture-btn secondary" onclick="document.getElementById('paperFileInput').click()">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            <span>写真・PDFを選ぶ</span>
+            <span class="hint">複数枚まとめ選択OK</span>
+          </button>
+        </div>
+
+        <div id="paperThumbStrip" class="thumb-strip" style="display:none;"></div>
+
+        <div class="field">
+          <label>対象（1タップ選択）</label>
+          <div class="pill-select" id="paperChildPills"></div>
+        </div>
+
+        <div class="field">
+          <label>区分</label>
+          <div class="pill-select" id="paperCatPills">
+            <button type="button" class="ps-btn active" onclick="setPaperCategory('学校プリント')">学校プリント</button>
+            <button type="button" class="ps-btn" onclick="setPaperCategory('保育園プリント')">保育園</button>
+            <button type="button" class="ps-btn" onclick="setPaperCategory('習い事・予定表')">習い事・予定表</button>
+            <button type="button" class="ps-btn" onclick="setPaperCategory('その他資料')">その他</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>タイトル（空欄なら区分＋日付で自動命名）</label>
+          <input type="text" id="paperTitle" placeholder="例：1月学年だより・レッスンカレンダー" />
+        </div>
+
+        <div class="field">
+          <label>補足メモ（任意）</label>
+          <textarea id="paperNotes" rows="2" placeholder="例：毎週月曜 17:00-18:00 / 提出期限あり など"></textarea>
+        </div>
+
+        <button type="button" class="upload-submit" id="btnPaperSubmit" onclick="submitPaperUpload()" disabled>
+          紙プリントを登録する
+        </button>
+      </div>
+
+      <div class="sec-head">
+        <span class="sec-title" id="paperHistTitle">最近登録した紙プリント</span>
+      </div>
+      <div id="paperHistList"><div class="empty">まだ紙プリントの登録履歴はありません。</div></div>
+    </section>
+
+    <!-- TAB 4: お知らせ一覧 -->
+    <section class="tab-pane" id="pane-logs">
+      <input
+        type="search"
+        class="search-box"
+        id="logSearch"
+        placeholder="キーワード検索（例：持ち物、遠足、お弁当、アレルギー）"
+        oninput="renderLogs()"
+      />
+      <div id="logList"><div class="empty">読み込み中...</div></div>
+    </section>
+  </main>
+
+  <button class="fab" id="fabBtn" style="display:none;" onclick="openAddModal()">＋ 追加</button>
+
+  <nav class="bottom-nav" id="bottomNav" style="display:none;">
+    <button class="nav-btn active" id="nav-todos" onclick="switchTab('todos')">
+      <span class="nav-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>
+      <span>持ち物・締切</span>
+    </button>
+    <button class="nav-btn" id="nav-events" onclick="switchTab('events')">
+      <span class="nav-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
+      <span>イベント予定</span>
+    </button>
+    <button class="nav-btn" id="nav-paper" onclick="switchTab('paper')">
+      <span class="nav-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></span>
+      <span>紙登録</span>
+    </button>
+    <button class="nav-btn" id="nav-logs" onclick="switchTab('logs')">
+      <span class="nav-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg></span>
+      <span>お知らせ一覧</span>
+    </button>
+  </nav>
+
+  <!-- Manual Add Modal -->
+  <div class="modal-bg" id="addModal" onclick="if(event.target===this) closeAddModal()">
+    <div class="modal-sheet">
+      <h3>持ち物・予定を手動追加</h3>
+      <div class="field">
+        <label>区分</label>
+        <select id="addKind">
+          <option value="持ち物/締切">持ち物・締切</option>
+          <option value="予定">イベント予定</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>日付 / 期限</label>
+        <input type="date" id="addDate" />
+      </div>
+      <div class="field">
+        <label>内容（必須）</label>
+        <input type="text" id="addContent" placeholder="例：上履き洗い・提出物チェック" />
+      </div>
+      <div class="field">
+        <label>対象</label>
+        <input type="text" id="addTarget" placeholder="例：小学校 / 保育園 / 家族" />
+      </div>
+      <div class="field">
+        <label>詳細・メモ</label>
+        <textarea id="addDetails" rows="2" placeholder="補足があれば記入"></textarea>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-cancel" onclick="closeAddModal()">キャンセル</button>
+        <button class="btn-primary" id="btnAddSubmit" onclick="submitManualAction()">追加する</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Connection Settings Modal -->
+  <div class="modal-bg" id="configModal" onclick="if(event.target===this) closeConfigModal()">
+    <div class="modal-sheet">
+      <h3>接続設定</h3>
+      <p class="setup-desc" style="margin-bottom:12px;">このブラウザに保存されている接続情報を確認・リセットできます。</p>
+      <div class="field">
+        <label>接続先 API URL</label>
+        <input type="text" id="cfgApiUrl" readonly />
+      </div>
+      <div class="modal-actions" style="justify-content: space-between;">
+        <button class="btn-danger" onclick="clearConnectionConfig()">接続を解除</button>
+        <button class="btn-cancel" onclick="closeConfigModal()">閉じる</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const LS_API_KEY = 'kids_hub_api_url';
+    const LS_TOK_KEY = 'kids_hub_api_key';
+
+    const _urlParams = new URLSearchParams(window.location.search);
+    const _reqTab = _urlParams.get('tab') || 'todos';
+    const _initialTab = ['todos', 'events', 'paper', 'logs'].indexOf(_reqTab) !== -1 ? _reqTab : 'todos';
+
+    let STATE = {
+      today: '',
+      actions: [],
+      logs: [],
+      targets: [],
+      childOptions: [],
+      paperUploads: [],
+      quickLinks: {},
+      spreadsheetUrl: '',
+      activeTab: _initialTab,
+      filter: 'all',
+      calYear: new Date().getFullYear(),
+      calMonth: new Date().getMonth(),
+      selectedDate: '',
+      paperDraft: {
+        childName: '',
+        category: '学校プリント',
+        files: [],
+      },
+    };
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.remove('show'), 2500);
+    }
+
+    function esc(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function getApiConfig() {
+      return {
+        apiUrl: (localStorage.getItem(LS_API_KEY) || '').trim(),
+        apiKey: (localStorage.getItem(LS_TOK_KEY) || '').trim(),
+      };
+    }
+
+    function decodeBase64UrlJson(b64url) {
+      const b64 = b64url.replace(/-/g, '+').replace(/_/g, '/');
+      const pad = b64.length % 4 === 0 ? '' : '='.repeat(4 - (b64.length % 4));
+      const bin = atob(b64 + pad);
+      const bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
+      return JSON.parse(new TextDecoder().decode(bytes));
+    }
+
+    function consumeSetupHashIfPresent() {
+      const hash = window.location.hash || '';
+      const m = hash.match(/^#setup=([A-Za-z0-9\-_]+)$/);
+      if (!m) return false;
+      try {
+        const cfg = decodeBase64UrlJson(m[1]);
+        if (cfg && cfg.api && cfg.key) {
+          localStorage.setItem(LS_API_KEY, String(cfg.api).trim());
+          localStorage.setItem(LS_TOK_KEY, String(cfg.key).trim());
+          // Remove secret hash from URL bar & browser history immediately
+          history.replaceState(null, '', window.location.pathname + window.location.search);
+          return true;
+        }
+      } catch (err) {
+        showToast('セットアップリンクの読み取りに失敗しました');
+      }
+      return false;
+    }
+
+    function showSetupScreen(message) {
+      const cfg = getApiConfig();
+      document.getElementById('setupApiUrl').value = cfg.apiUrl;
+      document.getElementById('setupApiKey').value = '';
+      document.getElementById('setupView').style.display = 'block';
+      document.getElementById('appMain').style.display = 'none';
+      document.getElementById('bottomNav').style.display = 'none';
+      document.getElementById('fabBtn').style.display = 'none';
+      document.getElementById('topbarActions').style.display = 'none';
+      document.getElementById('syncMeta').textContent = message || '未接続';
+    }
+
+    function showAppShell() {
+      document.getElementById('setupView').style.display = 'none';
+      document.getElementById('appMain').style.display = 'block';
+      document.getElementById('bottomNav').style.display = 'flex';
+      document.getElementById('topbarActions').style.display = 'flex';
+      switchTab(STATE.activeTab);
+    }
+
+    function saveSetupFromForm() {
+      const url = document.getElementById('setupApiUrl').value.trim();
+      const key = document.getElementById('setupApiKey').value.trim();
+      if (!url || !key) {
+        showToast('API URL と家族アクセスキーを入力してください');
+        return;
+      }
+      localStorage.setItem(LS_API_KEY, url);
+      localStorage.setItem(LS_TOK_KEY, key);
+      showAppShell();
+      loadData();
+    }
+
+    function openConfigModal() {
+      const cfg = getApiConfig();
+      document.getElementById('cfgApiUrl').value = cfg.apiUrl || '未設定';
+      document.getElementById('configModal').classList.add('open');
+    }
+
+    function closeConfigModal() {
+      document.getElementById('configModal').classList.remove('open');
+    }
+
+    function clearConnectionConfig() {
+      localStorage.removeItem(LS_API_KEY);
+      localStorage.removeItem(LS_TOK_KEY);
+      closeConfigModal();
+      showSetupScreen('接続を解除しました');
+      showToast('このブラウザの接続設定を解除しました');
+    }
+
+    async function apiPost(action, extra) {
+      const cfg = getApiConfig();
+      if (!cfg.apiUrl || !cfg.apiKey) {
+        throw new Error('NO_CONFIG');
+      }
+      const resp = await fetch(cfg.apiUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(Object.assign({ action: action, token: cfg.apiKey }, extra || {})),
+        redirect: 'follow',
+      });
+      if (!resp.ok) {
+        throw new Error('通信エラー (' + resp.status + ')');
+      }
+      const json = await resp.json();
+      if (!json || json.ok === false) {
+        throw new Error((json && json.error) || 'APIエラー');
+      }
+      return json;
+    }
+
+    function parseIsoDate(s) {
+      if (!s || !/^\d{4}-\d{2}-\d{2}$/.test(s)) return null;
+      const p = s.split('-');
+      return new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+    }
+
+    function daysDiff(dateStr, todayStr) {
+      const a = parseIsoDate(dateStr);
+      const b = parseIsoDate(todayStr);
+      if (!a || !b) return null;
+      return Math.round((a - b) / 86400000);
+    }
+
+    function formatShortDate(dateStr) {
+      const d = parseIsoDate(dateStr);
+      if (!d) return dateStr || '日付なし';
+      const w = ['日', '月', '火', '水', '木', '金', '土'][d.getDay()];
+      return (d.getMonth() + 1) + '/' + d.getDate() + '(' + w + ')';
+    }
+
+    function serviceBadgeHtml(service) {
+      if (service === 'sughool') return '<span class="pill pill-sughool">すぐーる</span>';
+      if (service === 'codmon') return '<span class="pill pill-codmon">コドモン</span>';
+      if (service === 'paper') return '<span class="pill pill-paper">紙プリント</span>';
+      return '<span class="pill pill-manual">手動メモ</span>';
+    }
+
+    function matchesFilter(item) {
+      if (STATE.filter === 'all') return true;
+      if (STATE.filter === 'sughool' || STATE.filter === 'codmon' || STATE.filter === 'paper') {
+        return item.service === STATE.filter;
+      }
+      return (item.target || '').indexOf(STATE.filter) !== -1;
+    }
+
+    function switchTab(tab) {
+      STATE.activeTab = tab;
+      ['todos', 'events', 'paper', 'logs'].forEach(t => {
+        document.getElementById('pane-' + t).classList.toggle('active', t === tab);
+        document.getElementById('nav-' + t).classList.toggle('active', t === tab);
+      });
+      const isPaper = (tab === 'paper');
+      document.querySelector('.summary-grid').style.display = isPaper ? 'none' : 'grid';
+      document.getElementById('filterRow').style.display = isPaper ? 'none' : 'flex';
+      document.getElementById('fabBtn').style.display = isPaper ? 'none' : 'block';
+
+      if (tab === 'events') renderCalendarAndEvents();
+      if (tab === 'paper') renderPaperHistory();
+      if (tab === 'logs') renderLogs();
+    }
+
+    function setFilter(f) {
+      STATE.filter = f;
+      renderFilters();
+      renderSummary();
+      renderTodos();
+      renderCalendarAndEvents();
+      renderLogs();
+    }
+
+    function renderQuickBar() {
+      const q = STATE.quickLinks || {};
+      const items = [
+        { label: 'NotebookLM（AI質問）', url: q.notebookLm || '' },
+        { label: 'Googleフォト', url: q.googlePhotos || '' },
+        { label: 'スプレッドシート', url: STATE.spreadsheetUrl || '' },
+        { label: 'Googleドライブ', url: q.driveRoot || '' },
+      ];
+      document.getElementById('quickBar').innerHTML = items
+        .filter(x => x.url && x.url !== '#')
+        .map(x => `<a class="quick-link" href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.label)} ↗</a>`)
+        .join('');
+    }
+
+    function renderFilters() {
+      const chips = [
+        { id: 'all', label: 'すべて' },
+        { id: 'sughool', label: 'すぐーる（小）' },
+        { id: 'codmon', label: 'コドモン（園・学童）' },
+        { id: 'paper', label: '紙プリント' },
+      ];
+      (STATE.targets || []).forEach(t => chips.push({ id: t, label: t }));
+      document.getElementById('filterRow').innerHTML = chips
+        .map(c => `<button class="chip ${STATE.filter === c.id ? 'active' : ''}" onclick="setFilter('${esc(c.id).replace(/'/g, "\\'")}')">${esc(c.label)}</button>`)
+        .join('');
+    }
+
+    function renderPaperChildPills() {
+      const opts = (STATE.childOptions && STATE.childOptions.length)
+        ? STATE.childOptions
+        : [{ label: '家族全体', value: '家族' }];
+      if (!STATE.paperDraft.childName || !opts.some(o => o.value === STATE.paperDraft.childName)) {
+        STATE.paperDraft.childName = opts[0].value;
+      }
+      document.getElementById('paperChildPills').innerHTML = opts.map(o => `
+        <button type="button" class="ps-btn ${STATE.paperDraft.childName === o.value ? 'active' : ''}"
+          onclick="setPaperChild('${esc(o.value).replace(/'/g, "\\'")}')">${esc(o.label)}</button>
+      `).join('');
+    }
+
+    function getVisibleTodos() {
+      const showPast = document.getElementById('chkShowPastTodos').checked;
+      return STATE.actions.filter(a => {
+        if (a.kind !== '持ち物/締切') return false;
+        if (!matchesFilter(a)) return false;
+        if (showPast) return true;
+        const diff = daysDiff(a.date, STATE.today);
+        if (diff !== null) return diff >= -7;
+        const pubDiff = daysDiff(a.sourcePublishedDate, STATE.today);
+        return pubDiff === null || pubDiff >= -45;
+      });
+    }
+
+    function renderSummary() {
+      const visibleTodos = getVisibleTodos();
+      const pendingCnt = visibleTodos.filter(a => !a.done).length;
+      const doneCnt = visibleTodos.filter(a => a.done).length;
+      const upcomingEvents = STATE.actions.filter(a => {
+        if (a.kind !== '予定' || !matchesFilter(a)) return false;
+        const diff = daysDiff(a.date, STATE.today);
+        return diff !== null && diff >= 0 && diff <= 14;
+      }).length;
+
+      document.getElementById('statPending').textContent = pendingCnt;
+      document.getElementById('statDone').textContent = doneCnt;
+      document.getElementById('statEvents').textContent = upcomingEvents;
+    }
+
+    function renderTodos() {
+      const list = getVisibleTodos();
+      renderSummary();
+
+      const sorted = list.slice().sort((a, b) => {
+        if (a.done !== b.done) return a.done ? 1 : -1;
+        const da = a.date || '9999-99-99';
+        const db = b.date || '9999-99-99';
+        return da.localeCompare(db);
+      });
+
+      document.getElementById('todoCountHint').textContent = `${sorted.length}件表示中`;
+
+      if (!sorted.length) {
+        document.getElementById('todoList').innerHTML =
+          '<div class="empty">表示対象の持ち物・締切はありません。「過去の項目もすべて表示」をオンにすると履歴を確認できます。</div>';
+        return;
+      }
+
+      const pendingItems = sorted.filter(x => !x.done);
+      const doneItems = sorted.filter(x => x.done);
+      let html = '';
+
+      if (pendingItems.length) {
+        html += `<div class="sec-head"><span class="sec-title">これから準備・対応（${pendingItems.length}件）</span></div>`;
+        html += pendingItems.map(renderTodoCard).join('');
+      }
+      if (doneItems.length) {
+        html += `<div class="sec-head"><span class="sec-title">対応済み・準備OK（${doneItems.length}件・確認用に残しています）</span></div>`;
+        html += doneItems.map(renderTodoCard).join('');
+      }
+
+      document.getElementById('todoList').innerHTML = html;
+    }
+
+    function renderTodoCard(a) {
+      const diff = daysDiff(a.date, STATE.today);
+      let cardCls = 'todo-card';
+      let dateBadge = '';
+
+      if (a.done) {
+        cardCls += ' is-done';
+        dateBadge = '<span class="pill pill-done">✓ 対応済</span>';
+        if (a.date) dateBadge += ` <span class="pill pill-date">${esc(formatShortDate(a.date))}</span>`;
+      } else if (diff !== null) {
+        if (diff < 0) {
+          cardCls += ' urgent';
+          dateBadge = `<span class="pill pill-danger">期限超過 ${esc(formatShortDate(a.date))}</span>`;
+        } else if (diff === 0) {
+          cardCls += ' urgent';
+          dateBadge = `<span class="pill pill-danger">今日まで！ ${esc(formatShortDate(a.date))}</span>`;
+        } else if (diff === 1) {
+          cardCls += ' urgent';
+          dateBadge = `<span class="pill pill-danger">明日！ ${esc(formatShortDate(a.date))}</span>`;
+        } else if (diff <= 4) {
+          cardCls += ' soon';
+          dateBadge = `<span class="pill pill-warn">あと${diff}日 (${esc(formatShortDate(a.date))})</span>`;
+        } else {
+          dateBadge = `<span class="pill pill-date">${esc(formatShortDate(a.date))}</span>`;
+        }
+      } else {
+        dateBadge = '<span class="pill pill-date">期限指定なし</span>';
+      }
+
+      const alertHtml = (!a.done && a.alerts && a.alerts.length)
+        ? a.alerts.map(al => `<span class="pill pill-alert">${esc(al)}</span>`).join('')
+        : '';
+      const targetHtml = a.target ? `<span class="pill pill-target">${esc(a.target)}</span>` : '';
+      const pdfHtml = (a.pdfLinks && a.pdfLinks.length)
+        ? a.pdfLinks.slice(0, 2).map(l => `<a class="inline-link" href="${esc(l.url)}" target="_blank" rel="noopener">[PDF] 原本を見る</a>`).join(' ')
+        : '';
+
+      const safeId = esc(a.id).replace(/'/g, "\\'");
+      return `
+        <div class="${cardCls}">
+          <button class="check-btn" onclick="onToggleTodo('${safeId}')" aria-label="対応済みを切り替え">
+            ${a.done ? '✓' : ''}
+          </button>
+          <div class="todo-body">
+            <div class="todo-badges">
+              ${dateBadge}
+              ${serviceBadgeHtml(a.service)}
+              ${targetHtml}
+              ${alertHtml}
+            </div>
+            <div class="todo-title">${esc(a.content)}</div>
+            ${a.details ? `<div class="todo-detail">${esc(a.details)}</div>` : ''}
+            <div class="todo-meta">
+              <span>元：${esc(a.sourceTitle || '-')}</span>
+              ${pdfHtml}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    async function onToggleTodo(actionId) {
+      const item = STATE.actions.find(a => a.id === actionId);
+      if (!item) return;
+      const prevDone = item.done;
+      const nextDone = !prevDone;
+
+      item.done = nextDone;
+      item.status = nextDone ? '対応済' : '未対応';
+      renderTodos();
+      showToast(nextDone ? '✓ 対応済みにしました（グレーアウト表示）' : '未対応に戻しました');
+
+      try {
+        await apiPost('toggleAction', { rowNumbers: item.rowNumbers, nextDone: nextDone });
+      } catch (err) {
+        item.done = prevDone;
+        item.status = prevDone ? '対応済' : '未対応';
+        renderTodos();
+        showToast('保存に失敗しました: ' + (err && err.message ? err.message : err));
+      }
+    }
+
+    /* Calendar & Events */
+    function shiftMonth(delta) {
+      STATE.calMonth += delta;
+      if (STATE.calMonth < 0) { STATE.calMonth = 11; STATE.calYear--; }
+      if (STATE.calMonth > 11) { STATE.calMonth = 0; STATE.calYear++; }
+      renderCalendarAndEvents();
+    }
+    function selectDate(iso) {
+      STATE.selectedDate = (STATE.selectedDate === iso) ? '' : iso;
+      renderCalendarAndEvents();
+    }
+    function clearSelectedDate() {
+      STATE.selectedDate = '';
+      renderCalendarAndEvents();
+    }
+    function buildGcalUrl(ev) {
+      const d = (ev.date || '').replace(/-/g, '');
+      if (d.length !== 8) return '';
+      const next = parseIsoDate(ev.date);
+      next.setDate(next.getDate() + 1);
+      const nextStr = next.getFullYear() + ('0' + (next.getMonth() + 1)).slice(-2) + ('0' + next.getDate()).slice(-2);
+      const text = encodeURIComponent((ev.target ? '[' + ev.target + '] ' : '') + ev.content);
+      const details = encodeURIComponent([ev.time, ev.details, '元: ' + ev.sourceTitle].filter(Boolean).join('\n'));
+      return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${text}&dates=${d}/${nextStr}&details=${details}`;
+    }
+
+    function renderCalendarAndEvents() {
+      const y = STATE.calYear;
+      const m = STATE.calMonth;
+      document.getElementById('calMonthLabel').textContent = `${y}年${m + 1}月`;
+
+      const byDate = {};
+      STATE.actions.filter(matchesFilter).forEach(a => {
+        if (!a.date || !/^\d{4}-\d{2}-\d{2}$/.test(a.date)) return;
+        if (!byDate[a.date]) byDate[a.date] = { sughool: false, codmon: false, todo: false };
+        if (a.kind === '持ち物/締切' && !a.done) byDate[a.date].todo = true;
+        if (a.kind === '予定') {
+          if (a.service === 'sughool') byDate[a.date].sughool = true;
+          else byDate[a.date].codmon = true;
+        }
+      });
+
+      const dows = ['日', '月', '火', '水', '木', '金', '土'];
+      let gridHtml = dows.map(d => `<div class="cal-dow">${d}</div>`).join('');
+
+      const first = new Date(y, m, 1);
+      const startDow = first.getDay();
+      const daysInMonth = new Date(y, m + 1, 0).getDate();
+
+      for (let i = 0; i < startDow; i++) gridHtml += '<div class="cal-cell other"></div>';
+      for (let day = 1; day <= daysInMonth; day++) {
+        const iso = y + '-' + ('0' + (m + 1)).slice(-2) + '-' + ('0' + day).slice(-2);
+        const info = byDate[iso];
+        let cls = 'cal-cell';
+        if (iso === STATE.today) cls += ' today';
+        if (iso === STATE.selectedDate) cls += ' selected';
+        let dots = '';
+        if (info) {
+          if (info.sughool) dots += '<span class="cal-dot dot-sughool"></span>';
+          if (info.codmon) dots += '<span class="cal-dot dot-codmon"></span>';
+          if (info.todo) dots += '<span class="cal-dot dot-todo"></span>';
+        }
+        gridHtml += `<div class="${cls}" onclick="selectDate('${iso}')"><span class="cal-day">${day}</span><div class="cal-dots">${dots}</div></div>`;
+      }
+      document.getElementById('calGrid').innerHTML = gridHtml;
+
+      const selBar = document.getElementById('calSelectedBar');
+      if (STATE.selectedDate) {
+        selBar.style.display = 'flex';
+        document.getElementById('calSelectedText').textContent = `${formatShortDate(STATE.selectedDate)} の予定・持ち物`;
+      } else {
+        selBar.style.display = 'none';
+      }
+
+      const events = STATE.actions.filter(a => {
+        if (!matchesFilter(a)) return false;
+        if (STATE.selectedDate) return a.date === STATE.selectedDate;
+        if (a.kind !== '予定') return false;
+        const diff = daysDiff(a.date, STATE.today);
+        return diff !== null && diff >= 0;
+      }).sort((a, b) => (a.date || '').localeCompare(b.date || ''));
+
+      if (!events.length) {
+        document.getElementById('eventList').innerHTML = '<div class="empty">該当する予定はありません。</div>';
+        return;
+      }
+
+      document.getElementById('eventList').innerHTML = events.slice(0, 60).map(ev => {
+        const gcal = buildGcalUrl(ev);
+        const alertHtml = (ev.alerts || []).map(al => `<span class="pill pill-alert">${esc(al)}</span>`).join('');
+        const kindPill = ev.kind === '持ち物/締切'
+          ? (ev.done ? '<span class="pill pill-done">✓ 持ち物(対応済)</span>' : '<span class="pill pill-warn">持ち物・締切</span>')
+          : '';
+        return `
+          <div class="event-card ${esc(ev.service)}">
+            <div class="event-top">
+              <div class="event-date">${esc(formatShortDate(ev.date))} ${esc(ev.time || '')}</div>
+              ${gcal ? `<a class="gcal-btn" href="${esc(gcal)}" target="_blank" rel="noopener">＋カレンダー</a>` : ''}
+            </div>
+            <div class="todo-badges">
+              ${serviceBadgeHtml(ev.service)}
+              ${ev.target ? `<span class="pill pill-target">${esc(ev.target)}</span>` : ''}
+              ${kindPill}
+              ${alertHtml}
+            </div>
+            <div class="todo-title">${esc(ev.content)}</div>
+            ${ev.details ? `<div class="todo-detail">${esc(ev.details)}</div>` : ''}
+            <div class="todo-meta">
+              <span>元：${esc(ev.sourceTitle || '-')}</span>
+              ${(ev.pdfLinks || []).slice(0, 1).map(l => `<a class="inline-link" href="${esc(l.url)}" target="_blank" rel="noopener">[PDF] 原本を見る</a>`).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    /* Logs Feed */
+    function renderLogs() {
+      const q = (document.getElementById('logSearch').value || '').trim().toLowerCase();
+      const filtered = STATE.logs.filter(l => {
+        if (!matchesFilter(l)) return false;
+        if (!q) return true;
+        const hay = [l.title, l.summary, l.keywords, l.bodyExcerpt, l.target, l.eventsInline, l.todosInline]
+          .join(' ').toLowerCase();
+        return hay.indexOf(q) !== -1;
+      });
+
+      if (!filtered.length) {
+        document.getElementById('logList').innerHTML = '<div class="empty">一致するお知らせがありません。</div>';
+        return;
+      }
+
+      document.getElementById('logList').innerHTML = filtered.slice(0, 80).map((l, idx) => {
+        const pdfLinks = (l.links || []).filter(x => x.isPdf);
+        const alertHtml = (l.alerts || []).map(al => `<span class="pill pill-alert">${esc(al)}</span>`).join('');
+        return `
+          <div class="log-card" id="log-${idx}">
+            <div class="todo-badges">
+              <span class="pill pill-date">${esc(l.publishedDate || l.publishedAt)}</span>
+              ${serviceBadgeHtml(l.service)}
+              ${l.category ? `<span class="pill pill-target">${esc(l.category)}</span>` : ''}
+              ${l.target ? `<span class="pill pill-target">${esc(l.target)}</span>` : ''}
+              ${alertHtml}
+            </div>
+            <div class="log-title">${esc(l.title)}</div>
+            <div class="log-summary">${esc(l.summary)}</div>
+            <div class="todo-meta">
+              ${l.bodyExcerpt ? `<a class="inline-link" href="javascript:void(0)" onclick="document.getElementById('log-${idx}').classList.toggle('open')">本文を見る ▾</a>` : ''}
+              ${pdfLinks.slice(0, 3).map(p => `<a class="inline-link" href="${esc(p.url)}" target="_blank" rel="noopener">[PDF] ${esc(p.label.slice(0, 26))}</a>`).join('')}
+            </div>
+            <div class="log-excerpt">${esc(l.bodyExcerpt)}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    /* Manual Add Modal */
+    function openAddModal() {
+      document.getElementById('addDate').value = STATE.today || '';
+      document.getElementById('addContent').value = '';
+      document.getElementById('addDetails').value = '';
+      document.getElementById('addModal').classList.add('open');
+    }
+    function closeAddModal() {
+      document.getElementById('addModal').classList.remove('open');
+    }
+    async function submitManualAction() {
+      const content = document.getElementById('addContent').value.trim();
+      if (!content) { showToast('内容を入力してください'); return; }
+      const btn = document.getElementById('btnAddSubmit');
+      btn.disabled = true;
+      btn.textContent = '保存中...';
+
+      const payload = {
+        kind: document.getElementById('addKind').value,
+        date: document.getElementById('addDate').value,
+        content: content,
+        target: document.getElementById('addTarget').value.trim() || '家族',
+        details: document.getElementById('addDetails').value.trim(),
+      };
+
+      try {
+        await apiPost('addManualAction', { payload: payload });
+        closeAddModal();
+        showToast('追加しました！');
+        loadData();
+      } catch (err) {
+        showToast('追加に失敗しました: ' + (err && err.message ? err.message : err));
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '追加する';
+      }
+    }
+
+    /* Paper Print Capture & Upload */
+    function setPaperChild(val) {
+      STATE.paperDraft.childName = val;
+      renderPaperChildPills();
+    }
+
+    function setPaperCategory(val) {
+      STATE.paperDraft.category = val;
+      document.querySelectorAll('#paperCatPills .ps-btn').forEach(btn => {
+        const label = btn.textContent.trim();
+        const match = (val === label) || (label === '保育園' && val === '保育園プリント') || (label === 'その他' && val === 'その他資料');
+        btn.classList.toggle('active', match);
+      });
+    }
+
+    function compressImageToJpeg(file, maxEdge, quality) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('画像の読み込みに失敗しました'));
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = () => reject(new Error('画像のデコードに失敗しました'));
+          img.onload = () => {
+            let w = img.naturalWidth || img.width;
+            let h = img.naturalHeight || img.height;
+            if (Math.max(w, h) > maxEdge) {
+              const scale = maxEdge / Math.max(w, h);
+              w = Math.round(w * scale);
+              h = Math.round(h * scale);
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, w, h);
+            const dataUrl = canvas.toDataURL('image/jpeg', quality);
+            resolve({
+              name: (file.name || 'photo.jpg').replace(/\.[^.]+$/, '') + '.jpg',
+              mimeType: 'image/jpeg',
+              base64: dataUrl.split(',')[1],
+              previewUrl: dataUrl,
+            });
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function readPdfFile(file) {
+      return new Promise((resolve, reject) => {
+        if (file.size > 12 * 1024 * 1024) {
+          reject(new Error('PDFは12MB以下にしてください'));
+          return;
+        }
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('PDFの読み込みに失敗しました'));
+        reader.onload = () => {
+          const dataUrl = String(reader.result || '');
+          resolve({
+            name: file.name || 'document.pdf',
+            mimeType: 'application/pdf',
+            base64: dataUrl.split(',')[1],
+            previewUrl: '',
+          });
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handlePaperFiles(fileList) {
+      if (!fileList || !fileList.length) return;
+      const remaining = 10 - STATE.paperDraft.files.length;
+      if (remaining <= 0) {
+        showToast('1回の登録は最大10ページまでです');
+        return;
+      }
+      const picked = Array.from(fileList).slice(0, remaining);
+      for (const f of picked) {
+        try {
+          if (f.type === 'application/pdf' || /\.pdf$/i.test(f.name || '')) {
+            STATE.paperDraft.files.push(await readPdfFile(f));
+          } else {
+            STATE.paperDraft.files.push(await compressImageToJpeg(f, 1800, 0.84));
+          }
+        } catch (err) {
+          showToast(err && err.message ? err.message : 'ファイル読み込みに失敗しました');
+        }
+      }
+      document.getElementById('paperCameraInput').value = '';
+      document.getElementById('paperFileInput').value = '';
+      renderPaperThumbs();
+    }
+
+    function removePaperFile(idx) {
+      STATE.paperDraft.files.splice(idx, 1);
+      renderPaperThumbs();
+    }
+
+    function renderPaperThumbs() {
+      const strip = document.getElementById('paperThumbStrip');
+      const btn = document.getElementById('btnPaperSubmit');
+      const files = STATE.paperDraft.files;
+      btn.disabled = files.length === 0;
+      if (!files.length) {
+        strip.style.display = 'none';
+        strip.innerHTML = '';
+        btn.textContent = '紙プリントを登録する';
+        return;
+      }
+      strip.style.display = 'flex';
+      strip.innerHTML = files.map((f, i) => `
+        <div class="thumb-item">
+          ${f.mimeType === 'application/pdf'
+            ? `<div class="thumb-pdf"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg><span>${esc(f.name.slice(0, 18))}</span></div>`
+            : `<img src="${f.previewUrl}" alt="ページ${i + 1}" />`
+          }
+          <span class="thumb-page">${i + 1}枚目</span>
+          <button type="button" class="thumb-del" onclick="removePaperFile(${i})" aria-label="削除">×</button>
+        </div>
+      `).join('');
+      btn.textContent = `${files.length}ページ分を登録する（AI自動反映）`;
+    }
+
+    async function submitPaperUpload() {
+      if (!STATE.paperDraft.files.length) {
+        showToast('写真またはPDFを選んでください');
+        return;
+      }
+      const btn = document.getElementById('btnPaperSubmit');
+      btn.disabled = true;
+      btn.textContent = 'アップロード中...';
+
+      const payload = {
+        title: document.getElementById('paperTitle').value.trim(),
+        childName: STATE.paperDraft.childName,
+        category: STATE.paperDraft.category,
+        notes: document.getElementById('paperNotes').value.trim(),
+        files: STATE.paperDraft.files.map(f => ({
+          name: f.name,
+          mimeType: f.mimeType,
+          base64: f.base64,
+        })),
+      };
+
+      try {
+        const res = await apiPost('uploadPaperPrint', { payload: payload });
+        STATE.paperUploads.unshift({
+          id: 'paper_bundle:' + res.bundleId,
+          title: payload.title || (payload.category + '（解析待ち）'),
+          childName: payload.childName,
+          category: payload.category,
+          pageCount: res.pageCount || payload.files.length,
+          uploadedAt: res.uploadedAt || STATE.today,
+          synced: false,
+          summary: '',
+        });
+        STATE.paperDraft.files = [];
+        document.getElementById('paperTitle').value = '';
+        document.getElementById('paperNotes').value = '';
+        renderPaperThumbs();
+        renderPaperHistory();
+        showToast(`登録完了（${res.pageCount}枚）！5分以内にNotebookLMへ反映されます`);
+      } catch (err) {
+        btn.disabled = false;
+        renderPaperThumbs();
+        showToast('登録に失敗しました: ' + (err && err.message ? err.message : err));
+      }
+    }
+
+    function renderPaperHistory() {
+      const list = STATE.paperUploads || [];
+      document.getElementById('paperHistTitle').textContent = `最近登録した紙プリント（${list.length}件）`;
+      const container = document.getElementById('paperHistList');
+      if (!list.length) {
+        container.innerHTML = '<div class="empty">まだ紙プリントの登録履歴はありません。<br>上の「カメラで撮る」からいつでも登録できます。</div>';
+        return;
+      }
+      container.innerHTML = list.map(u => `
+        <div class="paper-hist-card ${u.synced ? '' : 'pending'}">
+          <div class="todo-badges">
+            ${u.synced
+              ? '<span class="pill pill-ok-sync">✓ NotebookLM反映済</span>'
+              : '<span class="pill pill-wait-sync">AI解析待ち（最大5分）</span>'
+            }
+            <span class="pill pill-date">${esc(u.uploadedAt)}</span>
+            ${u.childName ? `<span class="pill pill-target">${esc(u.childName)}</span>` : ''}
+            ${u.category ? `<span class="pill pill-paper">${esc(u.category)}</span>` : ''}
+            ${u.pageCount > 1 ? `<span class="pill pill-date">${u.pageCount}枚</span>` : ''}
+          </div>
+          <div class="todo-title" style="font-size:14.5px;">${esc(u.title)}</div>
+          ${u.summary ? `<div class="todo-detail" style="margin-bottom:0;">${esc(u.summary)}</div>` : ''}
+        </div>
+      `).join('');
+    }
+
+    function applyData(data) {
+      STATE.today = data.today;
+      STATE.actions = data.actions || [];
+      STATE.logs = data.logs || [];
+      STATE.targets = data.targets || [];
+      STATE.childOptions = data.childOptions || [];
+      STATE.paperUploads = data.paperUploads || [];
+      STATE.quickLinks = data.quickLinks || {};
+      STATE.spreadsheetUrl = data.spreadsheetUrl || '';
+
+      const todayObj = parseIsoDate(data.today);
+      if (todayObj) {
+        STATE.calYear = todayObj.getFullYear();
+        STATE.calMonth = todayObj.getMonth();
+      }
+      document.getElementById('syncMeta').textContent = `更新: ${data.generatedAt}（全${data.totalLogsCount}件）`;
+      renderQuickBar();
+      renderFilters();
+      renderPaperChildPills();
+      renderTodos();
+      renderCalendarAndEvents();
+      renderPaperHistory();
+      renderLogs();
+    }
+
+    async function loadData() {
+      const cfg = getApiConfig();
+      if (!cfg.apiUrl || !cfg.apiKey) {
+        showSetupScreen('接続設定が必要です');
+        return;
+      }
+      document.getElementById('syncMeta').textContent = '最新データを取得中...';
+      try {
+        const res = await apiPost('data', {});
+        applyData(res.data || {});
+      } catch (err) {
+        const msg = err && err.message ? err.message : String(err);
+        if (msg === 'Unauthorized' || msg === 'NO_CONFIG') {
+          showSetupScreen('認証キーを確認してください');
+          showToast('アクセスキーが一致しません。接続設定を確認してください。');
+        } else {
+          document.getElementById('syncMeta').textContent = '読み込みエラー';
+          document.getElementById('todoList').innerHTML =
+            `<div class="empty">データの読み込みに失敗しました。<br>${esc(msg)}</div>`;
+        }
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      consumeSetupHashIfPresent();
+      const cfg = getApiConfig();
+      if (!cfg.apiUrl || !cfg.apiKey) {
+        showSetupScreen('接続設定が必要です');
+      } else {
+        showAppShell();
+        loadData();
+      }
+    });
+  </script>
+</body>
+</html>
