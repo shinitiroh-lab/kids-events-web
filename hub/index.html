@@ -2175,18 +2175,8 @@
     function initBagDefaultDate() {
       if (STATE.bagSelectedDate) return;
       const today = STATE.today || toIsoDate(new Date());
-      const items = getSchoolBagItems();
-      const hasToday = items.some(a => a.date === today);
-      if (hasToday) {
-        STATE.bagSelectedDate = today;
-      } else {
-        const upcoming = items
-          .map(a => a.date)
-          .filter(d => d >= today)
-          .sort();
-        STATE.bagSelectedDate = upcoming.length ? upcoming[0] : today;
-      }
-      STATE.bagWeekStart = mondayOfWeek(STATE.bagSelectedDate);
+      STATE.bagSelectedDate = today;
+      STATE.bagWeekStart = mondayOfWeek(today);
     }
 
     function shiftBagWeek(deltaDays) {
