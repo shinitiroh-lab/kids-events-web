@@ -9,9 +9,9 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="kids-hub" />
-  <link rel="manifest" href="./manifest.webmanifest" />
-  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
-  <link rel="apple-touch-icon" href="./hub-icon-180.png" />
+  <link rel="manifest" href="./manifest-v2.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="./hub-icon-v2.svg" />
+  <link rel="apple-touch-icon" href="./hub-icon-180-v2.png" />
   <title>kids-hub</title>
   <style>
     :root {
@@ -1225,7 +1225,20 @@
   <header class="topbar">
     <div class="topbar-row">
       <div class="brand">
-        <div class="brand-icon" style="font-size:13px;letter-spacing:-0.03em;">KH</div>
+        <div class="brand-icon" style="padding:0;overflow:hidden;background:none;">
+          <svg width="34" height="34" viewBox="0 0 192 192" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs><linearGradient id="hdrG" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2563EB"/><stop offset="100%" stop-color="#0D9488"/></linearGradient></defs>
+            <rect width="192" height="192" rx="44" fill="url(#hdrG)"/>
+            <g stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" opacity="0.68">
+              <line x1="96" y1="96" x2="54" y2="56"/><line x1="96" y1="96" x2="140" y2="56"/>
+              <line x1="96" y1="96" x2="54" y2="138"/><line x1="96" y1="96" x2="140" y2="138"/>
+            </g>
+            <circle cx="54" cy="56" r="14" fill="#FDE047"/><circle cx="140" cy="56" r="14" fill="#FFFFFF"/>
+            <circle cx="54" cy="138" r="14" fill="#86EFAC"/><circle cx="140" cy="138" r="14" fill="#FDBA74"/>
+            <circle cx="96" cy="96" r="34" fill="#FFFFFF"/>
+            <path d="M84 78 v36 M84 97 l20-19 M93 90 l14 24" fill="none" stroke="#1D4ED8" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
         <div>
           <div class="brand-title">kids-hub</div>
           <div class="brand-sub" id="syncMeta">準備中...</div>
