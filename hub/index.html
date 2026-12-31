@@ -812,6 +812,234 @@
     }
     .pill-ok-sync { background: var(--ok-soft); color: #166534; }
     .pill-wait-sync { background: var(--warn-soft); color: #92400E; }
+
+    /* Schedule Adjustment Tab (Left-to-Right Daily Timeline) */
+    .sched-header-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 13px 14px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+    .sched-month-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .sched-month-title {
+      font-size: 16.5px;
+      font-weight: 800;
+    }
+    .sched-rule-banner {
+      background: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      color: #1E40AF;
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      line-height: 1.45;
+    }
+    .sched-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .sched-stat {
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px 4px;
+      text-align: center;
+    }
+    .sched-stat-v { font-size: 16px; font-weight: 800; line-height: 1.2; }
+    .sched-stat-l { font-size: 10px; font-weight: 700; color: var(--text-sub); }
+    .sched-bulk-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .sched-day-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 13px;
+      margin-bottom: 10px;
+      box-shadow: var(--shadow);
+    }
+    .sched-day-card.needs-check { border-color: #FCD34D; background: #FFFDF7; }
+    .sched-day-card.is-approved { border-color: #86EFAC; background: #F7FEF9; }
+    .sched-day-card.is-closed { background: #F8FAFC; opacity: 0.85; padding: 9px 12px; }
+    .sched-day-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 7px;
+      flex-wrap: wrap;
+    }
+    .sched-date-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .sched-date-txt { font-size: 14.5px; font-weight: 800; }
+    .sched-date-txt.sat { color: #2563EB; }
+    .sched-date-txt.sun { color: #DC2626; }
+    .pill-school-normal { background: #EFF6FF; color: #1D4ED8; }
+    .pill-school-short { background: #FEF3C7; color: #B45309; }
+    .pill-school-event { background: #F3E8FF; color: #7E22CE; }
+    .pill-school-holiday { background: #F1F5F9; color: #475569; }
+    .pill-st-draft { background: #E0F2FE; color: #0369A1; }
+    .pill-st-check { background: #FEF3C7; color: #B45309; }
+    .pill-st-approved { background: #DCFCE7; color: #15803D; }
+    .pill-st-done { background: #15803D; color: #FFFFFF; }
+    .pill-st-skip { background: #F1F5F9; color: #64748B; }
+    .sched-allday-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-bottom: 7px;
+    }
+    .sched-allday-chip {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: #FFF1F2;
+      color: #BE123C;
+      border: 1px solid #FECDD3;
+    }
+    .sched-allday-chip.gakudo { background: #FFF7ED; color: #C2410C; border-color: #FED7AA; }
+    .sched-allday-chip.lesson { background: #F5F3FF; color: #6D28D9; border-color: #DDD6FE; }
+    .tl-wrap {
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 10px;
+      padding: 6px 8px 8px;
+      margin-bottom: 8px;
+    }
+    .tl-axis {
+      position: relative;
+      height: 15px;
+      margin-bottom: 4px;
+      border-bottom: 1px solid #E2E8F0;
+    }
+    .tl-tick {
+      position: absolute;
+      top: 0;
+      font-size: 9.5px;
+      font-weight: 700;
+      color: #64748B;
+      transform: translateX(-50%);
+      white-space: nowrap;
+    }
+    .tl-tick.t0 { transform: translateX(0); }
+    .tl-tick.t100 { transform: translateX(-100%); }
+    .tl-lanes {
+      position: relative;
+      width: 100%;
+    }
+    .tl-lane {
+      position: relative;
+      height: 24px;
+      margin-top: 4px;
+    }
+    .tl-lane:first-child { margin-top: 2px; }
+    .tl-gridline {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: rgba(148, 163, 184, 0.22);
+      pointer-events: none;
+    }
+    .tl-bar {
+      position: absolute;
+      top: 0;
+      height: 23px;
+      border-radius: 6px;
+      padding: 0 5px;
+      font-size: 10px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      box-sizing: border-box;
+    }
+    .tl-school { background: #DBEAFE; color: #1E40AF; border: 1px solid #93C5FD; }
+    .tl-kids { background: #DCFCE7; color: #166534; border: 1px solid #86EFAC; }
+    .tl-kids.draft { background: #F0FDF4; border: 1.5px dashed #16A34A; }
+    .tl-gakudo { background: #FFEDD5; color: #9A3412; border: 1px solid #FDBA74; }
+    .tl-lesson { background: #EDE9FE; color: #5B21B6; border: 1px solid #C4B5FD; }
+    .tl-timetree { background: #FFE4E6; color: #9F1239; border: 1px solid #FDA4AF; }
+    .sched-warn-line {
+      font-size: 11px;
+      font-weight: 700;
+      color: #B45309;
+      margin-bottom: 7px;
+    }
+    .sched-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+      padding-top: 6px;
+      border-top: 1px solid #F1F5F9;
+    }
+    .sched-draft-info {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .sched-cur-sub {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--text-sub);
+    }
+    .sched-btn-group {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .btn-sm {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 9px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn-sm.approve {
+      border-color: #16A34A;
+      background: #16A34A;
+      color: #FFFFFF;
+    }
+    .btn-sm.approved {
+      border-color: #86EFAC;
+      background: #DCFCE7;
+      color: #166534;
+    }
+    .time-pair {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 8px;
+    }
   </style>
 </head>
 <body>
@@ -905,7 +1133,42 @@
       <div id="eventList"><div class="empty">読み込み中...</div></div>
     </section>
 
-    <!-- TAB 3: 紙プリント登録 -->
+    <!-- TAB 3: 予定調整（左→右タイムライン） -->
+    <section class="tab-pane" id="pane-schedule">
+      <div class="sched-header-card">
+        <div class="sched-month-bar">
+          <button type="button" class="icon-btn" onclick="shiftSchedMonth(-1)">◀ 前月</button>
+          <div class="sched-month-title" id="schedMonthTitle">----年--月</div>
+          <button type="button" class="icon-btn" onclick="shiftSchedMonth(1)">次月 ▶</button>
+        </div>
+        <div id="schedRuleBanner" class="sched-rule-banner" style="display:none;"></div>
+        <div class="sched-stats">
+          <div class="sched-stat">
+            <div class="sched-stat-v" id="stSchedCheck" style="color:var(--warn);">0</div>
+            <div class="sched-stat-l">要確認</div>
+          </div>
+          <div class="sched-stat">
+            <div class="sched-stat-v" id="stSchedDraft" style="color:var(--primary);">0</div>
+            <div class="sched-stat-l">下書き</div>
+          </div>
+          <div class="sched-stat">
+            <div class="sched-stat-v" id="stSchedApproved" style="color:var(--ok);">0</div>
+            <div class="sched-stat-l">登録待ち</div>
+          </div>
+          <div class="sched-stat">
+            <div class="sched-stat-v" id="stSchedDone" style="color:#475569;">0</div>
+            <div class="sched-stat-l">登録済</div>
+          </div>
+        </div>
+        <div class="sched-bulk-row">
+          <div class="filter-row" id="schedFilterRow" style="margin-bottom:0; padding-bottom:0;"></div>
+          <button type="button" class="btn-sm approve" id="btnBulkApprove" onclick="bulkApproveCurrentMonth()" style="display:none;">下書きを一括承認</button>
+        </div>
+      </div>
+      <div id="scheduleList"><div class="empty">予定調整データを読み込んでいます...</div></div>
+    </section>
+
+    <!-- TAB 4: 紙プリント登録 -->
     <section class="tab-pane" id="pane-paper">
       <div class="paper-card">
         <div class="paper-hero">
@@ -985,22 +1248,66 @@
 
   <nav class="bottom-nav" id="bottomNav" style="display:none;">
     <button class="nav-btn active" id="nav-todos" onclick="switchTab('todos')">
-      <span class="nav-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>
-      <span>持ち物・締切</span>
+      <span class="nav-ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>
+      <span>持ち物</span>
     </button>
     <button class="nav-btn" id="nav-events" onclick="switchTab('events')">
-      <span class="nav-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
-      <span>イベント予定</span>
+      <span class="nav-ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
+      <span>イベント</span>
+    </button>
+    <button class="nav-btn" id="nav-schedule" onclick="switchTab('schedule')">
+      <span class="nav-ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="6" x2="20" y2="6"/><rect x="6" y="4" width="6" height="4" rx="1" fill="currentColor"/><line x1="4" y1="12" x2="20" y2="12"/><rect x="11" y="10" width="7" height="4" rx="1" fill="currentColor"/><line x1="4" y1="18" x2="20" y2="18"/><rect x="8" y="16" width="6" height="4" rx="1" fill="currentColor"/></svg></span>
+      <span>予定調整</span>
     </button>
     <button class="nav-btn" id="nav-paper" onclick="switchTab('paper')">
-      <span class="nav-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></span>
+      <span class="nav-ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></span>
       <span>紙登録</span>
     </button>
     <button class="nav-btn" id="nav-logs" onclick="switchTab('logs')">
-      <span class="nav-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg></span>
-      <span>お知らせ一覧</span>
+      <span class="nav-ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg></span>
+      <span>お知らせ</span>
     </button>
   </nav>
+
+  <!-- Schedule Day Editor Modal -->
+  <div class="modal-bg" id="schedModal" onclick="if(event.target===this) closeSchedModal()">
+    <div class="modal-sheet">
+      <h3 id="schedModalTitle">予定を調整</h3>
+      <div class="field">
+        <label>キッズクラブ出欠</label>
+        <div class="pill-select" id="schedAttendPills">
+          <button type="button" class="ps-btn" data-val="1" onclick="setSchedEditAttend(true)">出席</button>
+          <button type="button" class="ps-btn" data-val="0" onclick="setSchedEditAttend(false)">欠席（利用しない）</button>
+        </div>
+      </div>
+      <div id="schedTimeFields">
+        <div class="field">
+          <label>入退室時刻</label>
+          <div class="time-pair">
+            <input type="time" id="schedEditStart" step="300" />
+            <span style="font-weight:800; color:var(--text-sub);">〜</span>
+            <input type="time" id="schedEditEnd" step="300" />
+          </div>
+        </div>
+        <div class="field">
+          <label>送迎（帰り）</label>
+          <div class="pill-select" id="schedPickupPills">
+            <button type="button" class="ps-btn" onclick="setSchedEditPickup('1人帰り')">1人帰り</button>
+            <button type="button" class="ps-btn" onclick="setSchedEditPickup('迎')">迎</button>
+            <button type="button" class="ps-btn" onclick="setSchedEditPickup('学童')">学童</button>
+            <button type="button" class="ps-btn" onclick="setSchedEditPickup('デイ')">デイ</button>
+          </div>
+        </div>
+      </div>
+      <div class="modal-actions" style="justify-content: space-between; flex-wrap:wrap;">
+        <button type="button" class="btn-cancel" onclick="closeSchedModal()">キャンセル</button>
+        <div style="display:flex; gap:8px;">
+          <button type="button" class="btn-cancel" id="btnSchedSaveDraft" onclick="saveSchedModal('下書き')">下書き保存</button>
+          <button type="button" class="btn-primary" id="btnSchedSaveApprove" onclick="saveSchedModal('承認済・登録待ち')">承認して保存</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- Manual Add Modal -->
   <div class="modal-bg" id="addModal" onclick="if(event.target===this) closeAddModal()">
@@ -1060,7 +1367,7 @@
 
     const _urlParams = new URLSearchParams(window.location.search);
     const _reqTab = _urlParams.get('tab') || 'todos';
-    const _initialTab = ['todos', 'events', 'paper', 'logs'].indexOf(_reqTab) !== -1 ? _reqTab : 'todos';
+    const _initialTab = ['todos', 'events', 'schedule', 'paper', 'logs'].indexOf(_reqTab) !== -1 ? _reqTab : 'todos';
 
     let STATE = {
       today: '',
@@ -1069,6 +1376,10 @@
       targets: [],
       childOptions: [],
       paperUploads: [],
+      schedule: { months: [], days: [], rulesByMonth: {} },
+      schedMonth: '',
+      schedFilter: 'all', // 'all', 'check', 'approved', 'weekday'
+      schedEdit: { date: '', attend: true, pickupMethod: '1人帰り' },
       quickLinks: {},
       spreadsheetUrl: '',
       activeTab: _initialTab,
@@ -1242,16 +1553,17 @@
 
     function switchTab(tab) {
       STATE.activeTab = tab;
-      ['todos', 'events', 'paper', 'logs'].forEach(t => {
+      ['todos', 'events', 'schedule', 'paper', 'logs'].forEach(t => {
         document.getElementById('pane-' + t).classList.toggle('active', t === tab);
         document.getElementById('nav-' + t).classList.toggle('active', t === tab);
       });
-      const isPaper = (tab === 'paper');
-      document.querySelector('.summary-grid').style.display = isPaper ? 'none' : 'grid';
-      document.getElementById('filterRow').style.display = isPaper ? 'none' : 'flex';
-      document.getElementById('fabBtn').style.display = isPaper ? 'none' : 'block';
+      const hideSharedChrome = (tab === 'paper' || tab === 'schedule');
+      document.querySelector('.summary-grid').style.display = hideSharedChrome ? 'none' : 'grid';
+      document.getElementById('filterRow').style.display = hideSharedChrome ? 'none' : 'flex';
+      document.getElementById('fabBtn').style.display = hideSharedChrome ? 'none' : 'block';
 
       if (tab === 'events') renderCalendarAndEvents();
+      if (tab === 'schedule') renderScheduleTab();
       if (tab === 'paper') renderPaperHistory();
       if (tab === 'logs') renderLogs();
     }
@@ -1847,8 +2159,15 @@
       STATE.targets = data.targets || [];
       STATE.childOptions = data.childOptions || [];
       STATE.paperUploads = data.paperUploads || [];
+      STATE.schedule = data.schedule || { months: [], days: [], rulesByMonth: {} };
       STATE.quickLinks = data.quickLinks || {};
       STATE.spreadsheetUrl = data.spreadsheetUrl || '';
+
+      const months = STATE.schedule.months || [];
+      if (!STATE.schedMonth || months.indexOf(STATE.schedMonth) === -1) {
+        const curYm = (data.today || '').slice(0, 7);
+        STATE.schedMonth = months.indexOf(curYm) !== -1 ? curYm : (months[0] || curYm);
+      }
 
       const todayObj = parseIsoDate(data.today);
       if (todayObj) {
@@ -1861,8 +2180,392 @@
       renderPaperChildPills();
       renderTodos();
       renderCalendarAndEvents();
+      renderScheduleTab();
       renderPaperHistory();
       renderLogs();
+    }
+
+    /* Schedule Adjustment Tab (Left-to-Right Daily Timeline 08:00-19:00) */
+    function hhmmToMin(s) {
+      const m = String(s || '').trim().match(/^(\d{1,2}):(\d{2})$/);
+      if (!m) return null;
+      return Number(m[1]) * 60 + Number(m[2]);
+    }
+
+    function shiftSchedMonth(delta) {
+      const months = (STATE.schedule && STATE.schedule.months) || [];
+      if (!months.length) return;
+      const idx = months.indexOf(STATE.schedMonth);
+      const nextIdx = Math.max(0, Math.min(months.length - 1, (idx === -1 ? 0 : idx) + delta));
+      STATE.schedMonth = months[nextIdx];
+      renderScheduleTab();
+    }
+
+    function setSchedFilter(f) {
+      STATE.schedFilter = f;
+      renderScheduleTab();
+    }
+
+    function buildTimelineBlocksForDay(day) {
+      const timed = [];
+      const allday = [];
+      if (day.schoolKind !== 'holiday') {
+        const sEnd = day.dismissalTime || '14:30';
+        timed.push({
+          cls: 'tl-school',
+          label: day.schoolLabel.replace(/^学校行事：/, '') + ' ' + '08:30-' + sEnd,
+          shortLabel: day.schoolKind === 'shortened' ? '短縮 ' + sEnd : (day.schoolKind === 'event' ? day.schoolLabel.replace(/^学校行事：/, '') : '小学校'),
+          start: hhmmToMin('08:30'),
+          end: hhmmToMin(sEnd) || (14 * 60 + 30),
+        });
+      }
+      if (!day.kidsClubClosed && day.draft && day.draft.attend) {
+        const ks = hhmmToMin(day.draft.startTime);
+        const ke = hhmmToMin(day.draft.endTime);
+        if (ks !== null && ke !== null && ke > ks) {
+          const isDraft = (day.approvalStatus !== '承認済・登録待ち' && day.approvalStatus !== '登録済');
+          timed.push({
+            cls: 'tl-kids' + (isDraft ? ' draft' : ''),
+            shortLabel: 'キッズ(' + (day.draft.pickupMethod || '1人帰り') + ')',
+            start: ks,
+            end: ke,
+          });
+        }
+      }
+      (day.externalEvents || []).forEach(ev => {
+        const src = ev.source || 'timetree';
+        const st = hhmmToMin(ev.start_time);
+        const en = hhmmToMin(ev.end_time);
+        if (ev.all_day || st === null) {
+          const chipCls = src === 'codmon_gakudo' ? 'gakudo' : (src === 'swimming' || src === 'picro' || src === 'sgrum_paper' ? 'lesson' : '');
+          allday.push({ label: ev.label || '', cls: chipCls });
+        } else {
+          const endMin = (en !== null && en > st) ? en : (st + 60);
+          let cls = 'tl-timetree';
+          if (src === 'codmon_gakudo') cls = 'tl-gakudo';
+          else if (src === 'swimming' || src === 'picro' || src === 'sgrum_paper' || src === 'karate') cls = 'tl-lesson';
+          timed.push({
+            cls: cls,
+            shortLabel: ev.label || '',
+            start: st,
+            end: endMin,
+          });
+        }
+      });
+      if (day.noLunch) {
+        allday.unshift({ label: '給食なし・弁当確認', cls: '' });
+      }
+      timed.sort((a, b) => a.start - b.start || a.end - b.end);
+
+      // Assign non-overlapping horizontal lanes
+      const lanes = [];
+      timed.forEach(blk => {
+        let placed = false;
+        for (let i = 0; i < lanes.length; i++) {
+          const last = lanes[i][lanes[i].length - 1];
+          if (last.end <= blk.start) {
+            lanes[i].push(blk);
+            placed = true;
+            break;
+          }
+        }
+        if (!placed) lanes.push([blk]);
+      });
+      return { lanes: lanes, allday: allday };
+    }
+
+    function renderHorizontalTimeline(lanes) {
+      if (!lanes.length) return '';
+      const MIN_M = 8 * 60;  // 08:00
+      const MAX_M = 19 * 60; // 19:00
+      const SPAN = MAX_M - MIN_M;
+      const ticks = [
+        { min: 8 * 60, lbl: '8:00', cls: 't0' },
+        { min: 11 * 60, lbl: '11:00', cls: '' },
+        { min: 14 * 60, lbl: '14:00', cls: '' },
+        { min: 17 * 60, lbl: '17:00', cls: '' },
+        { min: 19 * 60, lbl: '19:00', cls: 't100' },
+      ];
+      const axisHtml = ticks.map(t => {
+        const pct = ((t.min - MIN_M) / SPAN) * 100;
+        return `<span class="tl-tick ${t.cls}" style="left:${pct.toFixed(1)}%">${t.lbl}</span>`;
+      }).join('');
+      const gridHtml = ticks.slice(1, -1).map(t => {
+        const pct = ((t.min - MIN_M) / SPAN) * 100;
+        return `<span class="tl-gridline" style="left:${pct.toFixed(1)}%"></span>`;
+      }).join('');
+
+      const lanesHtml = lanes.map(lane => {
+        const bars = lane.map(blk => {
+          const s = Math.max(MIN_M, Math.min(MAX_M, blk.start));
+          const e = Math.max(s + 25, Math.min(MAX_M, blk.end));
+          const left = ((s - MIN_M) / SPAN) * 100;
+          const width = Math.max(8, ((e - s) / SPAN) * 100);
+          return `<div class="tl-bar ${blk.cls}" style="left:${left.toFixed(1)}%;width:${Math.min(100 - left, width).toFixed(1)}%;" title="${esc(blk.shortLabel)}">${esc(blk.shortLabel)}</div>`;
+        }).join('');
+        return `<div class="tl-lane">${bars}</div>`;
+      }).join('');
+
+      return `
+        <div class="tl-wrap">
+          <div class="tl-axis">${axisHtml}</div>
+          <div class="tl-lanes">${gridHtml}${lanesHtml}</div>
+        </div>
+      `;
+    }
+
+    function schedStatusPill(st) {
+      if (st === '要確認') return '<span class="pill pill-st-check">要確認</span>';
+      if (st === '承認済・登録待ち') return '<span class="pill pill-st-approved">✓ 登録待ち</span>';
+      if (st === '登録済') return '<span class="pill pill-st-done">登録済</span>';
+      if (st === 'スキップ') return '<span class="pill pill-st-skip">閉所/休み</span>';
+      return '<span class="pill pill-st-draft">下書き</span>';
+    }
+
+    function schoolBadgePill(day) {
+      if (day.schoolKind === 'shortened') return `<span class="pill pill-school-short">${esc(day.schoolLabel)}</span>`;
+      if (day.schoolKind === 'event') return `<span class="pill pill-school-event">${esc(day.schoolLabel)}</span>`;
+      if (day.schoolKind === 'holiday') return `<span class="pill pill-school-holiday">${esc(day.schoolLabel)}</span>`;
+      return `<span class="pill pill-school-normal">${esc(day.schoolLabel)}${day.dismissalTime ? ' 〜' + esc(day.dismissalTime) : ''}</span>`;
+    }
+
+    function renderScheduleTab() {
+      const sched = STATE.schedule || { months: [], days: [], rulesByMonth: {} };
+      const months = sched.months || [];
+      const ym = STATE.schedMonth || months[0] || '';
+      const ymParts = ym.split('-');
+      document.getElementById('schedMonthTitle').textContent = ymParts.length === 2
+        ? `${Number(ymParts[0])}年${Number(ymParts[1])}月`
+        : '予定データなし';
+
+      const rule = (sched.rulesByMonth || {})[ym] || null;
+      const ruleEl = document.getElementById('schedRuleBanner');
+      if (rule && (rule.deadline_text || rule.weekday_pickup_cutoff)) {
+        const parts = [];
+        if (rule.deadline_text) parts.push(`${rule.target_month || ''}月申請〆切: ${rule.deadline_text}`);
+        if (rule.weekday_pickup_cutoff) parts.push(`お迎え必須: 平日${rule.weekday_pickup_cutoff}過ぎ`);
+        ruleEl.textContent = 'キッズクラブ公式ルール: ' + parts.join(' ／ ');
+        ruleEl.style.display = 'block';
+      } else {
+        ruleEl.style.display = 'none';
+      }
+
+      const monthDays = (sched.days || []).filter(d => d.yearMonth === ym);
+      const cntCheck = monthDays.filter(d => !d.kidsClubClosed && d.approvalStatus === '要確認').length;
+      const cntDraft = monthDays.filter(d => !d.kidsClubClosed && d.approvalStatus === '下書き').length;
+      const cntAppr = monthDays.filter(d => d.approvalStatus === '承認済・登録待ち').length;
+      const cntDone = monthDays.filter(d => d.approvalStatus === '登録済').length;
+      document.getElementById('stSchedCheck').textContent = cntCheck;
+      document.getElementById('stSchedDraft').textContent = cntDraft;
+      document.getElementById('stSchedApproved').textContent = cntAppr;
+      document.getElementById('stSchedDone').textContent = cntDone;
+
+      const bulkBtn = document.getElementById('btnBulkApprove');
+      bulkBtn.style.display = cntDraft > 0 ? 'inline-block' : 'none';
+      bulkBtn.textContent = `下書き${cntDraft}日を一括承認`;
+
+      const filters = [
+        { id: 'all', label: 'すべて' },
+        { id: 'check', label: '要確認・差分' },
+        { id: 'approved', label: '登録待ち' },
+        { id: 'weekday', label: '開所日のみ' },
+      ];
+      document.getElementById('schedFilterRow').innerHTML = filters
+        .map(f => `<button type="button" class="chip ${STATE.schedFilter === f.id ? 'active' : ''}" onclick="setSchedFilter('${f.id}')">${f.label}</button>`)
+        .join('');
+
+      const filtered = monthDays.filter(d => {
+        if (STATE.schedFilter === 'check') return !d.kidsClubClosed && (d.approvalStatus === '要確認' || (d.warnings && d.warnings.length > 0));
+        if (STATE.schedFilter === 'approved') return d.approvalStatus === '承認済・登録待ち';
+        if (STATE.schedFilter === 'weekday') return !d.kidsClubClosed;
+        return true;
+      });
+
+      const listEl = document.getElementById('scheduleList');
+      if (!filtered.length) {
+        listEl.innerHTML = '<div class="empty">該当する日の予定調整データがありません。</div>';
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(day => {
+        const { lanes, allday } = buildTimelineBlocksForDay(day);
+        const dayNum = Number(day.date.slice(8, 10));
+        const monNum = Number(day.date.slice(5, 7));
+        const wdCls = day.weekday === '土' ? 'sat' : (day.weekday === '日' ? 'sun' : '');
+        let cardCls = 'sched-day-card';
+        if (day.kidsClubClosed) cardCls += ' is-closed';
+        else if (day.approvalStatus === '承認済・登録待ち' || day.approvalStatus === '登録済') cardCls += ' is-approved';
+        else if (day.approvalStatus === '要確認') cardCls += ' needs-check';
+
+        const alldayHtml = allday.length
+          ? `<div class="sched-allday-row">${allday.map(a => `<span class="sched-allday-chip ${a.cls}">${esc(a.label)}</span>`).join('')}</div>`
+          : '';
+        const tlHtml = renderHorizontalTimeline(lanes);
+        const warnHtml = (!day.kidsClubClosed && day.warnings && day.warnings.length)
+          ? `<div class="sched-warn-line">注意: ${esc(day.warnings.join(' / '))}</div>`
+          : '';
+
+        let footerHtml = '';
+        if (!day.kidsClubClosed) {
+          const dr = day.draft || {};
+          const draftTxt = dr.attend
+            ? `案: 出席 ${dr.startTime || '--:--'}〜${dr.endTime || '--:--'}（${dr.pickupMethod || '1人帰り'}）`
+            : '案: 欠席（利用しない）';
+          const cur = day.current || {};
+          const curTxt = cur.attend
+            ? `現在登録: ${cur.start_time || '?'}〜${cur.end_time || '?'}（${cur.pickup_method || '-'}）`
+            : '現在登録: 未登録';
+          const isAppr = day.approvalStatus === '承認済・登録待ち';
+          footerHtml = `
+            <div class="sched-footer">
+              <div class="sched-draft-info">
+                ${esc(draftTxt)}
+                <span class="sched-cur-sub">${esc(curTxt)}</span>
+              </div>
+              <div class="sched-btn-group">
+                <button type="button" class="btn-sm" onclick="openSchedModal('${esc(day.date)}')">調整</button>
+                <button type="button" class="btn-sm ${isAppr ? 'approved' : 'approve'}" onclick="quickToggleApprove('${esc(day.date)}')">${isAppr ? '承認済' : '承認'}</button>
+              </div>
+            </div>
+          `;
+        }
+
+        return `
+          <div class="${cardCls}">
+            <div class="sched-day-top">
+              <div class="sched-date-wrap">
+                <span class="sched-date-txt ${wdCls}">${monNum}/${dayNum}(${esc(day.weekday)})</span>
+                ${schoolBadgePill(day)}
+              </div>
+              ${schedStatusPill(day.approvalStatus)}
+            </div>
+            ${alldayHtml}
+            ${tlHtml}
+            ${warnHtml}
+            ${footerHtml}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openSchedModal(dateStr) {
+      const day = ((STATE.schedule && STATE.schedule.days) || []).find(d => d.date === dateStr);
+      if (!day) return;
+      STATE.schedEdit = {
+        date: dateStr,
+        attend: Boolean(day.draft && day.draft.attend),
+        pickupMethod: (day.draft && day.draft.pickupMethod) || '1人帰り',
+      };
+      document.getElementById('schedModalTitle').textContent = `${formatShortDate(dateStr)} のキッズクラブ調整`;
+      document.getElementById('schedEditStart').value = (day.draft && day.draft.startTime) || day.dismissalTime || '14:30';
+      document.getElementById('schedEditEnd').value = (day.draft && day.draft.endTime) || '17:00';
+      setSchedEditAttend(STATE.schedEdit.attend);
+      setSchedEditPickup(STATE.schedEdit.pickupMethod);
+      document.getElementById('schedModal').classList.add('open');
+    }
+
+    function closeSchedModal() {
+      document.getElementById('schedModal').classList.remove('open');
+    }
+
+    function setSchedEditAttend(attend) {
+      STATE.schedEdit.attend = Boolean(attend);
+      document.querySelectorAll('#schedAttendPills .ps-btn').forEach(btn => {
+        btn.classList.toggle('active', (btn.getAttribute('data-val') === '1') === Boolean(attend));
+      });
+      document.getElementById('schedTimeFields').style.display = attend ? 'block' : 'none';
+    }
+
+    function setSchedEditPickup(val) {
+      STATE.schedEdit.pickupMethod = val;
+      document.querySelectorAll('#schedPickupPills .ps-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.textContent.trim() === val);
+      });
+    }
+
+    async function saveSchedModal(nextStatus) {
+      const day = ((STATE.schedule && STATE.schedule.days) || []).find(d => d.date === STATE.schedEdit.date);
+      if (!day) return;
+      const payload = {
+        date: day.date,
+        attend: STATE.schedEdit.attend,
+        startTime: STATE.schedEdit.attend ? document.getElementById('schedEditStart').value : '',
+        endTime: STATE.schedEdit.attend ? document.getElementById('schedEditEnd').value : '',
+        pickupMethod: STATE.schedEdit.attend ? STATE.schedEdit.pickupMethod : '',
+        approvalStatus: nextStatus,
+      };
+      const prev = JSON.stringify({ draft: day.draft, approvalStatus: day.approvalStatus });
+      day.draft = {
+        attend: payload.attend,
+        startTime: payload.startTime,
+        endTime: payload.endTime,
+        pickupMethod: payload.pickupMethod || '1人帰り',
+      };
+      day.approvalStatus = nextStatus;
+      day.manualEdited = true;
+      closeSchedModal();
+      renderScheduleTab();
+      showToast(nextStatus === '承認済・登録待ち' ? '✓ 承認して保存しました' : '下書きを保存しました');
+
+      try {
+        await apiPost('updateScheduleDay', { payload: payload });
+      } catch (err) {
+        const old = JSON.parse(prev);
+        day.draft = old.draft;
+        day.approvalStatus = old.approvalStatus;
+        renderScheduleTab();
+        showToast('保存に失敗しました: ' + (err && err.message ? err.message : err));
+      }
+    }
+
+    async function quickToggleApprove(dateStr) {
+      const day = ((STATE.schedule && STATE.schedule.days) || []).find(d => d.date === dateStr);
+      if (!day) return;
+      const prevStatus = day.approvalStatus;
+      const nextStatus = prevStatus === '承認済・登録待ち' ? '下書き' : '承認済・登録待ち';
+      day.approvalStatus = nextStatus;
+      day.manualEdited = true;
+      renderScheduleTab();
+      showToast(nextStatus === '承認済・登録待ち' ? '✓ 承認済（登録待ち）にしました' : '下書きに戻しました');
+
+      try {
+        await apiPost('updateScheduleDay', {
+          payload: {
+            date: day.date,
+            attend: Boolean(day.draft && day.draft.attend),
+            startTime: (day.draft && day.draft.startTime) || '',
+            endTime: (day.draft && day.draft.endTime) || '',
+            pickupMethod: (day.draft && day.draft.pickupMethod) || '1人帰り',
+            approvalStatus: nextStatus,
+          },
+        });
+      } catch (err) {
+        day.approvalStatus = prevStatus;
+        renderScheduleTab();
+        showToast('保存に失敗しました: ' + (err && err.message ? err.message : err));
+      }
+    }
+
+    async function bulkApproveCurrentMonth() {
+      const ym = STATE.schedMonth;
+      if (!ym) return;
+      const btn = document.getElementById('btnBulkApprove');
+      btn.disabled = true;
+      try {
+        const res = await apiPost('bulkApproveScheduleMonth', { yearMonth: ym });
+        ((STATE.schedule && STATE.schedule.days) || []).forEach(d => {
+          if (d.yearMonth === ym && !d.kidsClubClosed && d.approvalStatus === '下書き') {
+            d.approvalStatus = '承認済・登録待ち';
+            d.manualEdited = true;
+          }
+        });
+        renderScheduleTab();
+        showToast(`${res.updatedCount || 0}日分を承認済（登録待ち）にしました`);
+      } catch (err) {
+        showToast('一括承認に失敗しました: ' + (err && err.message ? err.message : err));
+      } finally {
+        btn.disabled = false;
+      }
     }
 
     async function loadData() {
