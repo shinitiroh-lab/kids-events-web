@@ -180,7 +180,7 @@
     /* Summary Strip */
     .summary-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       gap: 8px;
       margin-bottom: 14px;
     }
@@ -1109,10 +1109,6 @@
         <div class="stat-val" id="statDone" style="color: var(--ok);">-</div>
         <div class="stat-lbl">対応済（確認OK）</div>
       </div>
-      <div class="stat-card">
-        <div class="stat-val" id="statEvents" style="color: var(--primary);">-</div>
-        <div class="stat-lbl">直近2週間の予定</div>
-      </div>
     </div>
 
     <div class="filter-row" id="filterRow"></div>
@@ -1129,24 +1125,7 @@
       <div id="todoList"><div class="empty">データを読み込んでいます...</div></div>
     </section>
 
-    <!-- TAB 2: イベント予定 -->
-    <section class="tab-pane" id="pane-events">
-      <div class="cal-card">
-        <div class="cal-head">
-          <button class="icon-btn" onclick="shiftMonth(-1)">◀ 前月</button>
-          <div class="cal-month" id="calMonthLabel">----年--月</div>
-          <button class="icon-btn" onclick="shiftMonth(1)">次月 ▶</button>
-        </div>
-        <div class="cal-grid" id="calGrid"></div>
-        <div id="calSelectedBar" style="margin-top:10px; display:none; justify-content:space-between; align-items:center;">
-          <span id="calSelectedText" style="font-size:13px; font-weight:800;"></span>
-          <button class="icon-btn" onclick="clearSelectedDate()">選択解除</button>
-        </div>
-      </div>
-      <div id="eventList"><div class="empty">読み込み中...</div></div>
-    </section>
-
-    <!-- TAB 3: 予定調整（左→右タイムライン） -->
+    <!-- TAB 2: 予定調整（左→右タイムライン） -->
     <section class="tab-pane" id="pane-schedule">
       <div class="sched-header-card">
         <div class="sched-month-bar">
@@ -1243,42 +1222,22 @@
       </div>
       <div id="paperHistList"><div class="empty">まだ紙プリントの登録履歴はありません。</div></div>
     </section>
-
-    <!-- TAB 4: お知らせ一覧 -->
-    <section class="tab-pane" id="pane-logs">
-      <input
-        type="search"
-        class="search-box"
-        id="logSearch"
-        placeholder="キーワード検索（例：持ち物、遠足、お弁当、アレルギー）"
-        oninput="renderLogs()"
-      />
-      <div id="logList"><div class="empty">読み込み中...</div></div>
-    </section>
   </main>
 
   <button class="fab" id="fabBtn" style="display:none;" onclick="openAddModal()">＋ 追加</button>
 
   <nav class="bottom-nav" id="bottomNav" style="display:none;">
     <button class="nav-btn active" id="nav-todos" onclick="switchTab('todos')">
-      <span class="nav-ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>
+      <span class="nav-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>
       <span>持ち物</span>
     </button>
-    <button class="nav-btn" id="nav-events" onclick="switchTab('events')">
-      <span class="nav-ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
-      <span>イベント</span>
-    </button>
     <button class="nav-btn" id="nav-schedule" onclick="switchTab('schedule')">
-      <span class="nav-ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="6" x2="20" y2="6"/><rect x="6" y="4" width="6" height="4" rx="1" fill="currentColor"/><line x1="4" y1="12" x2="20" y2="12"/><rect x="11" y="10" width="7" height="4" rx="1" fill="currentColor"/><line x1="4" y1="18" x2="20" y2="18"/><rect x="8" y="16" width="6" height="4" rx="1" fill="currentColor"/></svg></span>
+      <span class="nav-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="6" x2="20" y2="6"/><rect x="6" y="4" width="6" height="4" rx="1" fill="currentColor"/><line x1="4" y1="12" x2="20" y2="12"/><rect x="11" y="10" width="7" height="4" rx="1" fill="currentColor"/><line x1="4" y1="18" x2="20" y2="18"/><rect x="8" y="16" width="6" height="4" rx="1" fill="currentColor"/></svg></span>
       <span>予定調整</span>
     </button>
     <button class="nav-btn" id="nav-paper" onclick="switchTab('paper')">
-      <span class="nav-ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></span>
+      <span class="nav-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></span>
       <span>紙登録</span>
-    </button>
-    <button class="nav-btn" id="nav-logs" onclick="switchTab('logs')">
-      <span class="nav-ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg></span>
-      <span>お知らせ</span>
     </button>
   </nav>
 
@@ -1325,14 +1284,7 @@
   <!-- Manual Add Modal -->
   <div class="modal-bg" id="addModal" onclick="if(event.target===this) closeAddModal()">
     <div class="modal-sheet">
-      <h3>持ち物・予定を手動追加</h3>
-      <div class="field">
-        <label>区分</label>
-        <select id="addKind">
-          <option value="持ち物/締切">持ち物・締切</option>
-          <option value="予定">イベント予定</option>
-        </select>
-      </div>
+      <h3>持ち物・締切を手動追加</h3>
       <div class="field">
         <label>日付 / 期限</label>
         <input type="date" id="addDate" />
@@ -1380,12 +1332,11 @@
 
     const _urlParams = new URLSearchParams(window.location.search);
     const _reqTab = _urlParams.get('tab') || 'todos';
-    const _initialTab = ['todos', 'events', 'schedule', 'paper', 'logs'].indexOf(_reqTab) !== -1 ? _reqTab : 'todos';
+    const _initialTab = ['todos', 'schedule', 'paper'].indexOf(_reqTab) !== -1 ? _reqTab : 'todos';
 
     let STATE = {
       today: '',
       actions: [],
-      logs: [],
       targets: [],
       childOptions: [],
       paperUploads: [],
@@ -1397,9 +1348,6 @@
       spreadsheetUrl: '',
       activeTab: _initialTab,
       filter: 'all',
-      calYear: new Date().getFullYear(),
-      calMonth: new Date().getMonth(),
-      selectedDate: '',
       paperDraft: {
         childName: '',
         category: '学校プリント',
@@ -1566,7 +1514,7 @@
 
     function switchTab(tab) {
       STATE.activeTab = tab;
-      ['todos', 'events', 'schedule', 'paper', 'logs'].forEach(t => {
+      ['todos', 'schedule', 'paper'].forEach(t => {
         document.getElementById('pane-' + t).classList.toggle('active', t === tab);
         document.getElementById('nav-' + t).classList.toggle('active', t === tab);
       });
@@ -1575,10 +1523,8 @@
       document.getElementById('filterRow').style.display = hideSharedChrome ? 'none' : 'flex';
       document.getElementById('fabBtn').style.display = hideSharedChrome ? 'none' : 'block';
 
-      if (tab === 'events') renderCalendarAndEvents();
       if (tab === 'schedule') renderScheduleTab();
       if (tab === 'paper') renderPaperHistory();
-      if (tab === 'logs') renderLogs();
     }
 
     function setFilter(f) {
@@ -1586,8 +1532,6 @@
       renderFilters();
       renderSummary();
       renderTodos();
-      renderCalendarAndEvents();
-      renderLogs();
     }
 
     function renderQuickBar() {
@@ -1647,15 +1591,8 @@
       const visibleTodos = getVisibleTodos();
       const pendingCnt = visibleTodos.filter(a => !a.done).length;
       const doneCnt = visibleTodos.filter(a => a.done).length;
-      const upcomingEvents = STATE.actions.filter(a => {
-        if (a.kind !== '予定' || !matchesFilter(a)) return false;
-        const diff = daysDiff(a.date, STATE.today);
-        return diff !== null && diff >= 0 && diff <= 14;
-      }).length;
-
       document.getElementById('statPending').textContent = pendingCnt;
       document.getElementById('statDone').textContent = doneCnt;
-      document.getElementById('statEvents').textContent = upcomingEvents;
     }
 
     function renderTodos() {
@@ -1790,162 +1727,6 @@
       }
     }
 
-    /* Calendar & Events */
-    function shiftMonth(delta) {
-      STATE.calMonth += delta;
-      if (STATE.calMonth < 0) { STATE.calMonth = 11; STATE.calYear--; }
-      if (STATE.calMonth > 11) { STATE.calMonth = 0; STATE.calYear++; }
-      renderCalendarAndEvents();
-    }
-    function selectDate(iso) {
-      STATE.selectedDate = (STATE.selectedDate === iso) ? '' : iso;
-      renderCalendarAndEvents();
-    }
-    function clearSelectedDate() {
-      STATE.selectedDate = '';
-      renderCalendarAndEvents();
-    }
-    function buildGcalUrl(ev) {
-      const d = (ev.date || '').replace(/-/g, '');
-      if (d.length !== 8) return '';
-      const next = parseIsoDate(ev.date);
-      next.setDate(next.getDate() + 1);
-      const nextStr = next.getFullYear() + ('0' + (next.getMonth() + 1)).slice(-2) + ('0' + next.getDate()).slice(-2);
-      const text = encodeURIComponent((ev.target ? '[' + ev.target + '] ' : '') + ev.content);
-      const details = encodeURIComponent([ev.time, ev.details, '元: ' + ev.sourceTitle].filter(Boolean).join('\n'));
-      return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${text}&dates=${d}/${nextStr}&details=${details}`;
-    }
-
-    function renderCalendarAndEvents() {
-      const y = STATE.calYear;
-      const m = STATE.calMonth;
-      document.getElementById('calMonthLabel').textContent = `${y}年${m + 1}月`;
-
-      const byDate = {};
-      STATE.actions.filter(matchesFilter).forEach(a => {
-        if (!a.date || !/^\d{4}-\d{2}-\d{2}$/.test(a.date)) return;
-        if (!byDate[a.date]) byDate[a.date] = { sughool: false, codmon: false, todo: false };
-        if (a.kind === '持ち物/締切' && !a.done) byDate[a.date].todo = true;
-        if (a.kind === '予定') {
-          if (a.service === 'sughool') byDate[a.date].sughool = true;
-          else byDate[a.date].codmon = true;
-        }
-      });
-
-      const dows = ['日', '月', '火', '水', '木', '金', '土'];
-      let gridHtml = dows.map(d => `<div class="cal-dow">${d}</div>`).join('');
-
-      const first = new Date(y, m, 1);
-      const startDow = first.getDay();
-      const daysInMonth = new Date(y, m + 1, 0).getDate();
-
-      for (let i = 0; i < startDow; i++) gridHtml += '<div class="cal-cell other"></div>';
-      for (let day = 1; day <= daysInMonth; day++) {
-        const iso = y + '-' + ('0' + (m + 1)).slice(-2) + '-' + ('0' + day).slice(-2);
-        const info = byDate[iso];
-        let cls = 'cal-cell';
-        if (iso === STATE.today) cls += ' today';
-        if (iso === STATE.selectedDate) cls += ' selected';
-        let dots = '';
-        if (info) {
-          if (info.sughool) dots += '<span class="cal-dot dot-sughool"></span>';
-          if (info.codmon) dots += '<span class="cal-dot dot-codmon"></span>';
-          if (info.todo) dots += '<span class="cal-dot dot-todo"></span>';
-        }
-        gridHtml += `<div class="${cls}" onclick="selectDate('${iso}')"><span class="cal-day">${day}</span><div class="cal-dots">${dots}</div></div>`;
-      }
-      document.getElementById('calGrid').innerHTML = gridHtml;
-
-      const selBar = document.getElementById('calSelectedBar');
-      if (STATE.selectedDate) {
-        selBar.style.display = 'flex';
-        document.getElementById('calSelectedText').textContent = `${formatShortDate(STATE.selectedDate)} の予定・持ち物`;
-      } else {
-        selBar.style.display = 'none';
-      }
-
-      const events = STATE.actions.filter(a => {
-        if (!matchesFilter(a)) return false;
-        if (STATE.selectedDate) return a.date === STATE.selectedDate;
-        if (a.kind !== '予定') return false;
-        const diff = daysDiff(a.date, STATE.today);
-        return diff !== null && diff >= 0;
-      }).sort((a, b) => (a.date || '').localeCompare(b.date || ''));
-
-      if (!events.length) {
-        document.getElementById('eventList').innerHTML = '<div class="empty">該当する予定はありません。</div>';
-        return;
-      }
-
-      document.getElementById('eventList').innerHTML = events.slice(0, 60).map(ev => {
-        const gcal = buildGcalUrl(ev);
-        const alertHtml = (ev.alerts || []).map(al => `<span class="pill pill-alert">${esc(al)}</span>`).join('');
-        const kindPill = ev.kind === '持ち物/締切'
-          ? (ev.done ? '<span class="pill pill-done">✓ 持ち物(対応済)</span>' : '<span class="pill pill-warn">持ち物・締切</span>')
-          : '';
-        return `
-          <div class="event-card ${esc(ev.service)}">
-            <div class="event-top">
-              <div class="event-date">${esc(formatShortDate(ev.date))} ${esc(ev.time || '')}</div>
-              ${gcal ? `<a class="gcal-btn" href="${esc(gcal)}" target="_blank" rel="noopener">＋カレンダー</a>` : ''}
-            </div>
-            <div class="todo-badges">
-              ${serviceBadgeHtml(ev.service)}
-              ${ev.target ? `<span class="pill pill-target">${esc(ev.target)}</span>` : ''}
-              ${kindPill}
-              ${alertHtml}
-            </div>
-            <div class="todo-title">${esc(ev.content)}</div>
-            ${ev.details ? `<div class="todo-detail">${esc(ev.details)}</div>` : ''}
-            <div class="todo-meta">
-              <span>${esc(formatSourceMeta(ev))}</span>
-              ${renderPdfChips(ev.pdfLinks)}
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    /* Logs Feed */
-    function renderLogs() {
-      const q = (document.getElementById('logSearch').value || '').trim().toLowerCase();
-      const filtered = STATE.logs.filter(l => {
-        if (!matchesFilter(l)) return false;
-        if (!q) return true;
-        const hay = [l.title, l.summary, l.keywords, l.bodyExcerpt, l.target, l.eventsInline, l.todosInline]
-          .join(' ').toLowerCase();
-        return hay.indexOf(q) !== -1;
-      });
-
-      if (!filtered.length) {
-        document.getElementById('logList').innerHTML = '<div class="empty">一致するお知らせがありません。</div>';
-        return;
-      }
-
-      document.getElementById('logList').innerHTML = filtered.slice(0, 80).map((l, idx) => {
-        const pdfLinks = (l.links || []).filter(x => x.isPdf);
-        const alertHtml = (l.alerts || []).map(al => `<span class="pill pill-alert">${esc(al)}</span>`).join('');
-        return `
-          <div class="log-card" id="log-${idx}">
-            <div class="todo-badges">
-              <span class="pill pill-date">${esc(l.publishedDate || l.publishedAt)}</span>
-              ${serviceBadgeHtml(l.service)}
-              ${l.category ? `<span class="pill pill-target">${esc(l.category)}</span>` : ''}
-              ${l.target ? `<span class="pill pill-target">${esc(l.target)}</span>` : ''}
-              ${alertHtml}
-            </div>
-            <div class="log-title">${esc(l.title)}</div>
-            <div class="log-summary">${esc(l.summary)}</div>
-            <div class="todo-meta">
-              ${l.bodyExcerpt ? `<a class="inline-link" href="javascript:void(0)" onclick="document.getElementById('log-${idx}').classList.toggle('open')">本文を見る ▾</a>` : ''}
-              ${pdfLinks.slice(0, 3).map(p => `<a class="inline-link" href="${esc(p.url)}" target="_blank" rel="noopener">[PDF] ${esc(p.label.slice(0, 26))}</a>`).join('')}
-            </div>
-            <div class="log-excerpt">${esc(l.bodyExcerpt)}</div>
-          </div>
-        `;
-      }).join('');
-    }
-
     /* Manual Add Modal */
     function openAddModal() {
       document.getElementById('addDate').value = STATE.today || '';
@@ -1964,7 +1745,7 @@
       btn.textContent = '保存中...';
 
       const payload = {
-        kind: document.getElementById('addKind').value,
+        kind: '持ち物/締切',
         date: document.getElementById('addDate').value,
         content: content,
         target: document.getElementById('addTarget').value.trim() || '家族',
@@ -2183,7 +1964,6 @@
     function applyData(data) {
       STATE.today = data.today;
       STATE.actions = data.actions || [];
-      STATE.logs = data.logs || [];
       STATE.targets = data.targets || [];
       STATE.childOptions = data.childOptions || [];
       STATE.paperUploads = data.paperUploads || [];
@@ -2197,20 +1977,13 @@
         STATE.schedMonth = months.indexOf(curYm) !== -1 ? curYm : (months[0] || curYm);
       }
 
-      const todayObj = parseIsoDate(data.today);
-      if (todayObj) {
-        STATE.calYear = todayObj.getFullYear();
-        STATE.calMonth = todayObj.getMonth();
-      }
       document.getElementById('syncMeta').textContent = `更新: ${data.generatedAt}（全${data.totalLogsCount}件）`;
       renderQuickBar();
       renderFilters();
       renderPaperChildPills();
       renderTodos();
-      renderCalendarAndEvents();
       renderScheduleTab();
       renderPaperHistory();
-      renderLogs();
     }
 
     /* Schedule Adjustment Tab (Left-to-Right Daily Timeline 08:00-19:00) */
