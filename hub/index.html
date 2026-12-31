@@ -2436,26 +2436,40 @@
         let footerHtml = '';
         if (!day.kidsClubClosed) {
           const dr = day.draft || {};
-          const draftTxt = dr.attend
-            ? `案: 出席 ${dr.startTime || '--:--'}〜${dr.endTime || '--:--'}（${dr.pickupMethod || '1人帰り'}）`
-            : '案: 欠席（利用しない）';
           const cur = day.current || {};
-          const curTxt = cur.attend
-            ? `現在登録: ${cur.start_time || '?'}〜${cur.end_time || '?'}（${cur.pickup_method || '-'}）`
-            : '現在登録: 未登録';
+          const isRegistered = day.approvalStatus === '登録済' && cur.attend;
           const isAppr = day.approvalStatus === '承認済・登録待ち';
-          footerHtml = `
-            <div class="sched-footer">
-              <div class="sched-draft-info">
-                ${esc(draftTxt)}
-                <span class="sched-cur-sub">${esc(curTxt)}</span>
+
+          if (isRegistered) {
+            const regTxt = `登録済: ${cur.start_time || dr.startTime || '--:--'}〜${cur.end_time || dr.endTime || '--:--'}（${cur.pickup_method || dr.pickupMethod || '1人帰り'}）`;
+            footerHtml = `
+              <div class="sched-footer">
+                <div class="sched-draft-info">${esc(regTxt)}</div>
+                <div class="sched-btn-group">
+                  <button type="button" class="btn-sm" onclick="openSchedModal('${esc(day.date)}')">変更</button>
+                </div>
               </div>
-              <div class="sched-btn-group">
-                <button type="button" class="btn-sm" onclick="openSchedModal('${esc(day.date)}')">調整</button>
-                <button type="button" class="btn-sm ${isAppr ? 'approved' : 'approve'}" onclick="quickToggleApprove('${esc(day.date)}')">${isAppr ? '承認済' : '承認'}</button>
+            `;
+          } else {
+            const draftTxt = dr.attend
+              ? `案: 出席 ${dr.startTime || '--:--'}〜${dr.endTime || '--:--'}（${dr.pickupMethod || '1人帰り'}）`
+              : '案: 欠席（利用しない）';
+            const curTxt = cur.attend
+              ? `現在登録: ${cur.start_time || '?'}〜${cur.end_time || '?'}（${cur.pickup_method || '-'}）`
+              : '現在登録: 未登録';
+            footerHtml = `
+              <div class="sched-footer">
+                <div class="sched-draft-info">
+                  ${esc(draftTxt)}
+                  <span class="sched-cur-sub">${esc(curTxt)}</span>
+                </div>
+                <div class="sched-btn-group">
+                  <button type="button" class="btn-sm" onclick="openSchedModal('${esc(day.date)}')">調整</button>
+                  <button type="button" class="btn-sm ${isAppr ? 'approved' : 'approve'}" onclick="quickToggleApprove('${esc(day.date)}')">${isAppr ? '承認済' : '承認'}</button>
+                </div>
               </div>
-            </div>
-          `;
+            `;
+          }
         }
 
         return `
