@@ -1103,17 +1103,15 @@
     <div class="summary-grid">
       <div class="stat-card">
         <div class="stat-val" id="statPending" style="color: var(--danger);">-</div>
-        <div class="stat-lbl">未対応の持ち物</div>
+        <div class="stat-lbl">未対応</div>
       </div>
       <div class="stat-card">
         <div class="stat-val" id="statDone" style="color: var(--ok);">-</div>
-        <div class="stat-lbl">対応済（確認OK）</div>
+        <div class="stat-lbl">確認済</div>
       </div>
     </div>
 
-    <div class="filter-row" id="filterRow"></div>
-
-    <!-- TAB 1: 持ち物・締切 -->
+    <!-- TAB 1: ToDo -->
     <section class="tab-pane active" id="pane-todos">
       <div class="controls-row">
         <label class="toggle-label">
@@ -1229,7 +1227,7 @@
   <nav class="bottom-nav" id="bottomNav" style="display:none;">
     <button class="nav-btn active" id="nav-todos" onclick="switchTab('todos')">
       <span class="nav-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>
-      <span>持ち物</span>
+      <span>ToDo</span>
     </button>
     <button class="nav-btn" id="nav-schedule" onclick="switchTab('schedule')">
       <span class="nav-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="6" x2="20" y2="6"/><rect x="6" y="4" width="6" height="4" rx="1" fill="currentColor"/><line x1="4" y1="12" x2="20" y2="12"/><rect x="11" y="10" width="7" height="4" rx="1" fill="currentColor"/><line x1="4" y1="18" x2="20" y2="18"/><rect x="8" y="16" width="6" height="4" rx="1" fill="currentColor"/></svg></span>
@@ -1520,18 +1518,10 @@
       });
       const hideSharedChrome = (tab === 'paper' || tab === 'schedule');
       document.querySelector('.summary-grid').style.display = hideSharedChrome ? 'none' : 'grid';
-      document.getElementById('filterRow').style.display = hideSharedChrome ? 'none' : 'flex';
       document.getElementById('fabBtn').style.display = hideSharedChrome ? 'none' : 'block';
 
       if (tab === 'schedule') renderScheduleTab();
       if (tab === 'paper') renderPaperHistory();
-    }
-
-    function setFilter(f) {
-      STATE.filter = f;
-      renderFilters();
-      renderSummary();
-      renderTodos();
     }
 
     function renderQuickBar() {
@@ -1545,19 +1535,6 @@
       document.getElementById('quickBar').innerHTML = items
         .filter(x => x.url && x.url !== '#')
         .map(x => `<a class="quick-link" href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.label)} ↗</a>`)
-        .join('');
-    }
-
-    function renderFilters() {
-      const chips = [
-        { id: 'all', label: 'すべて' },
-        { id: 'sughool', label: 'すぐーる（小）' },
-        { id: 'codmon', label: 'コドモン（園・学童）' },
-        { id: 'paper', label: '紙プリント' },
-      ];
-      (STATE.targets || []).forEach(t => chips.push({ id: t, label: t }));
-      document.getElementById('filterRow').innerHTML = chips
-        .map(c => `<button class="chip ${STATE.filter === c.id ? 'active' : ''}" onclick="setFilter('${esc(c.id).replace(/'/g, "\\'")}')">${esc(c.label)}</button>`)
         .join('');
     }
 
@@ -1979,7 +1956,6 @@
 
       document.getElementById('syncMeta').textContent = `更新: ${data.generatedAt}（全${data.totalLogsCount}件）`;
       renderQuickBar();
-      renderFilters();
       renderPaperChildPills();
       renderTodos();
       renderScheduleTab();
