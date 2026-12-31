@@ -988,14 +988,22 @@
       height: 23px;
       border-radius: 6px;
       padding: 0 5px;
-      font-size: 10px;
+      font-size: 10.5px;
       font-weight: 800;
       display: flex;
       align-items: center;
-      overflow: hidden;
+      overflow: visible;
       white-space: nowrap;
-      text-overflow: ellipsis;
       box-sizing: border-box;
+    }
+    .tl-bar.align-right {
+      justify-content: flex-end;
+    }
+    .tl-bar-txt {
+      position: relative;
+      z-index: 2;
+      white-space: nowrap;
+      text-shadow: 0 0 3px rgba(255, 255, 255, 0.92), 0 0 6px rgba(255, 255, 255, 0.85);
     }
     .tl-school { background: #DBEAFE; color: #1E40AF; border: 1px solid #93C5FD; }
     .tl-kids { background: #DCFCE7; color: #166534; border: 1px solid #86EFAC; }
@@ -2329,6 +2337,10 @@
       renderScheduleTab();
     }
 
+    function shortenTimelineLabel(raw) {
+      return String(raw || '').replace(/^\[([^\]]+?)(?:休みと予定|の予定|予定)\]\s*/, '[$1] ');
+    }
+
     function buildTimelineBlocksForDay(day) {
       const timed = [];
       const allday = [];
@@ -2359,9 +2371,10 @@
         const src = ev.source || 'timetree';
         const st = hhmmToMin(ev.start_time);
         const en = hhmmToMin(ev.end_time);
+        const cleanLabel = shortenTimelineLabel(ev.label || '');
         if (ev.all_day || st === null) {
           const chipCls = src === 'codmon_gakudo' ? 'gakudo' : (src === 'swimming' || src === 'picro' || src === 'sgrum_paper' ? 'lesson' : '');
-          allday.push({ label: ev.label || '', cls: chipCls });
+          allday.push({ label: cleanLabel, cls: chipCls });
         } else {
           const endMin = (en !== null && en > st) ? en : (st + 60);
           let cls = 'tl-timetree';
@@ -2369,7 +2382,7 @@
           else if (src === 'swimming' || src === 'picro' || src === 'sgrum_paper' || src === 'karate') cls = 'tl-lesson';
           timed.push({
             cls: cls,
-            shortLabel: ev.label || '',
+            shortLabel: cleanLabel,
             start: st,
             end: endMin,
           });
@@ -2380,13 +2393,26 @@
       }
       timed.sort((a, b) => a.start - b.start || a.end - b.end);
 
-      // Assign non-overlapping horizontal lanes
+      // Estimate visual text footprint so overflowing text never collides with another bar on the same lane
+      const MIN_M = 8 * 60;
+      const MAX_M = 19 * 60;
+      const SPAN = MAX_M - MIN_M;
+      timed.forEach(blk => {
+        const estTextMin = Math.min(340, Math.max(45, (blk.shortLabel || '').length * 22 + 20));
+        const leftPct = ((Math.max(MIN_M, blk.start) - MIN_M) / SPAN) * 100;
+        const barMin = Math.max(30, blk.end - blk.start);
+        blk.alignRight = leftPct > 65 && estTextMin > barMin;
+        blk.visStart = blk.alignRight ? Math.min(blk.start, blk.end - estTextMin) : blk.start;
+        blk.visEnd = blk.alignRight ? blk.end : Math.max(blk.end, blk.start + estTextMin);
+      });
+
+      // Assign non-overlapping horizontal lanes considering text overflow
       const lanes = [];
       timed.forEach(blk => {
         let placed = false;
         for (let i = 0; i < lanes.length; i++) {
           const last = lanes[i][lanes[i].length - 1];
-          if (last.end <= blk.start) {
+          if (last.visEnd + 10 <= blk.visStart) {
             lanes[i].push(blk);
             placed = true;
             break;
@@ -2423,8 +2449,9 @@
           const s = Math.max(MIN_M, Math.min(MAX_M, blk.start));
           const e = Math.max(s + 25, Math.min(MAX_M, blk.end));
           const left = ((s - MIN_M) / SPAN) * 100;
-          const width = Math.max(8, ((e - s) / SPAN) * 100);
-          return `<div class="tl-bar ${blk.cls}" style="left:${left.toFixed(1)}%;width:${Math.min(100 - left, width).toFixed(1)}%;" title="${esc(blk.shortLabel)}">${esc(blk.shortLabel)}</div>`;
+          const width = Math.max(6, ((e - s) / SPAN) * 100);
+          const alignCls = blk.alignRight ? ' align-right' : '';
+          return `<div class="tl-bar ${blk.cls}${alignCls}" style="left:${left.toFixed(1)}%;width:${Math.min(100 - left, width).toFixed(1)}%;" title="${esc(blk.shortLabel)}"><span class="tl-bar-txt">${esc(blk.shortLabel)}</span></div>`;
         }).join('');
         return `<div class="tl-lane">${bars}</div>`;
       }).join('');
