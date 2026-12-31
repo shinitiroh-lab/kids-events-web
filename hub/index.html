@@ -384,6 +384,19 @@
       text-decoration: none;
       font-weight: 700;
     }
+    .pdf-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 7px;
+      border-radius: 6px;
+      background: #EFF6FF;
+      color: #1D4ED8;
+      border: 1px solid #BFDBFE;
+      font-size: 11px;
+      font-weight: 800;
+      text-decoration: none;
+      white-space: nowrap;
+    }
 
     /* Calendar */
     .cal-card {
@@ -1680,6 +1693,17 @@
       document.getElementById('todoList').innerHTML = html;
     }
 
+    function renderPdfChips(pdfLinks) {
+      if (!pdfLinks || !pdfLinks.length) return '';
+      const list = pdfLinks.slice(0, 6);
+      if (list.length === 1) {
+        return `<a class="pdf-chip" href="${esc(list[0].url)}" target="_blank" rel="noopener">PDF</a>`;
+      }
+      return list
+        .map((l, idx) => `<a class="pdf-chip" href="${esc(l.url)}" target="_blank" rel="noopener">PDF${idx + 1}</a>`)
+        .join(' ');
+    }
+
     function renderTodoCard(a) {
       const diff = daysDiff(a.date, STATE.today);
       let cardCls = 'todo-card';
@@ -1712,10 +1736,9 @@
       const alertHtml = (!a.done && a.alerts && a.alerts.length)
         ? a.alerts.map(al => `<span class="pill pill-alert">${esc(al)}</span>`).join('')
         : '';
+      const serviceHtml = (a.service === 'codmon' || a.service === 'sughool') ? '' : serviceBadgeHtml(a.service);
       const targetHtml = a.target ? `<span class="pill pill-target">${esc(a.target)}</span>` : '';
-      const pdfHtml = (a.pdfLinks && a.pdfLinks.length)
-        ? a.pdfLinks.slice(0, 2).map(l => `<a class="inline-link" href="${esc(l.url)}" target="_blank" rel="noopener">[PDF] 原本を見る</a>`).join(' ')
-        : '';
+      const pdfHtml = renderPdfChips(a.pdfLinks);
 
       const safeId = esc(a.id).replace(/'/g, "\\'");
       return `
@@ -1726,7 +1749,7 @@
           <div class="todo-body">
             <div class="todo-badges">
               ${dateBadge}
-              ${serviceBadgeHtml(a.service)}
+              ${serviceHtml}
               ${targetHtml}
               ${alertHtml}
             </div>
