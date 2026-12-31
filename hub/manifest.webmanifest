@@ -1,7 +1,7 @@
 {
   "id": "/kids-events-web/hub/",
-  "name": "わが家のこども情報ハブ",
-  "short_name": "こどもハブ",
+  "name": "kids-hub",
+  "short_name": "kids-hub",
   "description": "持ち物・予定・お知らせ・紙プリントをまとめて管理する家族向けダッシュボード",
   "start_url": "/kids-events-web/hub/",
   "scope": "/kids-events-web/hub/",

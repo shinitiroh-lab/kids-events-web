@@ -8,11 +8,11 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="こどもハブ" />
+  <meta name="apple-mobile-web-app-title" content="kids-hub" />
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <link rel="apple-touch-icon" href="./hub-icon-180.png" />
-  <title>わが家のこども情報ハブ</title>
+  <title>kids-hub</title>
   <style>
     :root {
       --bg: #F7F8FA;
@@ -110,13 +110,20 @@
       background: var(--surface);
       color: var(--text);
       border-radius: 10px;
-      padding: 7px 11px;
-      font-size: 13px;
+      padding: 6px 10px;
+      font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 4px;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .icon-btn.nb-btn {
+      background: #EFF6FF;
+      border-color: #BFDBFE;
+      color: #1D4ED8;
     }
     .icon-btn:active { transform: scale(0.96); }
 
@@ -1218,16 +1225,17 @@
   <header class="topbar">
     <div class="topbar-row">
       <div class="brand">
-        <div class="brand-icon">子</div>
+        <div class="brand-icon" style="font-size:13px;letter-spacing:-0.03em;">KH</div>
         <div>
-          <div class="brand-title">わが家のこども情報ハブ</div>
+          <div class="brand-title">kids-hub</div>
           <div class="brand-sub" id="syncMeta">準備中...</div>
         </div>
       </div>
       <div class="topbar-actions" id="topbarActions" style="display:none;">
+        <a class="icon-btn nb-btn" id="btnNotebookLm" href="https://notebooklm.google.com/" target="_blank" rel="noopener" title="NotebookLM（AI質問）">NotebookLM ↗</a>
         <button class="icon-btn" onclick="loadData()" title="最新データに更新">更新</button>
         <button class="icon-btn" onclick="openConfigModal()" title="接続設定" aria-label="接続設定">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
         </button>
       </div>
     </div>
@@ -1257,19 +1265,6 @@
 
   <!-- Main Dashboard -->
   <main class="container" id="appMain" style="display:none;">
-    <div class="quick-bar" id="quickBar"></div>
-
-    <div class="summary-grid">
-      <div class="stat-card">
-        <div class="stat-val" id="statPending" style="color: var(--danger);">-</div>
-        <div class="stat-lbl">未対応</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-val" id="statDone" style="color: var(--ok);">-</div>
-        <div class="stat-lbl">確認済</div>
-      </div>
-    </div>
-
     <!-- TAB 1: ToDo -->
     <section class="tab-pane active" id="pane-todos">
       <div class="controls-row">
@@ -1700,7 +1695,6 @@
         document.getElementById('nav-' + t).classList.toggle('active', t === tab);
       });
       const showTodoChrome = (tab === 'todos');
-      document.querySelector('.summary-grid').style.display = showTodoChrome ? 'grid' : 'none';
       document.getElementById('fabBtn').style.display = showTodoChrome ? 'block' : 'none';
 
       if (tab === 'bag') renderBagTab();
@@ -1708,18 +1702,10 @@
       if (tab === 'paper') renderPaperHistory();
     }
 
-    function renderQuickBar() {
-      const q = STATE.quickLinks || {};
-      const items = [
-        { label: 'NotebookLM（AI質問）', url: q.notebookLm || '' },
-        { label: 'Googleフォト', url: q.googlePhotos || '' },
-        { label: 'スプレッドシート', url: STATE.spreadsheetUrl || '' },
-        { label: 'Googleドライブ', url: q.driveRoot || '' },
-      ];
-      document.getElementById('quickBar').innerHTML = items
-        .filter(x => x.url && x.url !== '#')
-        .map(x => `<a class="quick-link" href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.label)} ↗</a>`)
-        .join('');
+    function updateNotebookLink() {
+      const nbUrl = (STATE.quickLinks && STATE.quickLinks.notebookLm) || 'https://notebooklm.google.com/';
+      const btn = document.getElementById('btnNotebookLm');
+      if (btn) btn.href = nbUrl;
     }
 
     function renderPaperChildPills() {
@@ -1748,17 +1734,8 @@
       });
     }
 
-    function renderSummary() {
-      const visibleTodos = getVisibleTodos();
-      const pendingCnt = visibleTodos.filter(a => !a.done).length;
-      const doneCnt = visibleTodos.filter(a => a.done).length;
-      document.getElementById('statPending').textContent = pendingCnt;
-      document.getElementById('statDone').textContent = doneCnt;
-    }
-
     function renderTodos() {
       const list = getVisibleTodos();
-      renderSummary();
 
       const sorted = list.slice().sort((a, b) => {
         if (a.done !== b.done) return a.done ? 1 : -1;
@@ -1767,7 +1744,9 @@
         return da.localeCompare(db);
       });
 
-      document.getElementById('todoCountHint').textContent = `${sorted.length}件表示中`;
+      const pendingItems = sorted.filter(x => !x.done);
+      const doneItems = sorted.filter(x => x.done);
+      document.getElementById('todoCountHint').textContent = `未対応：${pendingItems.length}件　表示：${sorted.length}件`;
 
       if (!sorted.length) {
         document.getElementById('todoList').innerHTML =
@@ -1775,8 +1754,6 @@
         return;
       }
 
-      const pendingItems = sorted.filter(x => !x.done);
-      const doneItems = sorted.filter(x => x.done);
       let html = '';
 
       if (pendingItems.length) {
@@ -2139,9 +2116,9 @@
         STATE.schedMonth = months.indexOf(curYm) !== -1 ? curYm : (months[0] || curYm);
       }
 
-      document.getElementById('syncMeta').textContent = `更新: ${data.generatedAt}（全${data.totalLogsCount}件）`;
+      document.getElementById('syncMeta').textContent = `更新: ${data.generatedAt}`;
       initBagDefaultDate();
-      renderQuickBar();
+      updateNotebookLink();
       renderPaperChildPills();
       renderTodos();
       renderBagTab();
