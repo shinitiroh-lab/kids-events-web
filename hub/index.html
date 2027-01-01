@@ -2088,6 +2088,7 @@
           uploadedAt: res.uploadedAt || STATE.today,
           synced: false,
           summary: '',
+          fileLinks: res.fileLinks || [],
         });
         STATE.paperDraft.files = [];
         document.getElementById('paperTitle').value = '';
@@ -2110,7 +2111,11 @@
         container.innerHTML = '<div class="empty">まだ紙プリントの登録履歴はありません。<br>上の「カメラで撮る」からいつでも登録できます。</div>';
         return;
       }
-      container.innerHTML = list.map(u => `
+      container.innerHTML = list.map(u => {
+        const linksHtml = (u.fileLinks && u.fileLinks.length)
+          ? `<div class="todo-meta" style="margin-top:6px;">${u.fileLinks.map(l => `<a class="pdf-chip" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label || '原本')} ↗</a>`).join(' ')}</div>`
+          : '';
+        return `
         <div class="paper-hist-card ${u.synced ? '' : 'pending'}">
           <div class="todo-badges">
             ${u.synced
@@ -2124,8 +2129,10 @@
           </div>
           <div class="todo-title" style="font-size:14.5px;">${esc(u.title)}</div>
           ${u.summary ? `<div class="todo-detail" style="margin-bottom:0;">${esc(u.summary)}</div>` : ''}
+          ${linksHtml}
         </div>
-      `).join('');
+      `;
+      }).join('');
     }
 
     function applyData(data) {
