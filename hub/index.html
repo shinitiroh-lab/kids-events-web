@@ -363,6 +363,7 @@
     .pill-warn { background: var(--warn-soft); color: var(--warn); }
     .pill-done { background: #E5E7EB; color: #4B5563; }
     .pill-alert { background: #FEF2F2; color: #B91C1C; border: 1px solid #FECACA; }
+    .pill-event-date { background: #EEF2FF; color: #4338CA; border: 1px solid #C7D2FE; }
     .pill-target { background: #F8FAFC; color: #475569; border: 1px solid #E2E8F0; }
 
     .todo-title {
@@ -1836,6 +1837,9 @@
         dateBadge = '<span class="pill pill-date">期限指定なし</span>';
       }
 
+      const eventDateHtml = (a.eventDate && a.eventDate !== a.date)
+        ? `<span class="pill pill-event-date">イベント ${esc(formatShortDate(a.eventDate))}</span>`
+        : '';
       const alertHtml = (!a.done && a.alerts && a.alerts.length)
         ? a.alerts.map(al => `<span class="pill pill-alert">${esc(al)}</span>`).join('')
         : '';
@@ -1852,6 +1856,7 @@
           <div class="todo-body">
             <div class="todo-badges">
               ${dateBadge}
+              ${eventDateHtml}
               ${serviceHtml}
               ${targetHtml}
               ${alertHtml}
